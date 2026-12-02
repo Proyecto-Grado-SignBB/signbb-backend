@@ -10,7 +10,7 @@ import org.springframework.web.method.support.ModelAndViewContainer;
 
 /**
  * Usuarios fijos para los tests sin Spring Security: dos médicos, un
- * supervisor, y un resolvedor que entrega siempre el mismo usuario a los
+ * curador, y un resolvedor que entrega siempre el mismo usuario a los
  * controladores probados con {@code MockMvcBuilders.standaloneSetup}.
  */
 public final class UsuariosPrueba {
@@ -21,9 +21,9 @@ public final class UsuariosPrueba {
     /** Otro médico, que no es autor. */
     public static final UsuarioActual MEDICO_B =
             new UsuarioActual(20L, "Dr. B", "b@signbb.local", Rol.MEDICO, "Hospital B");
-    /** Supervisor que no es autor. */
-    public static final UsuarioActual SUPERVISOR =
-            new UsuarioActual(30L, "Dra. S", "s@signbb.local", Rol.MEDICO_SUPERVISOR, "Fundación Canguro");
+    /** Curador que no es autor. */
+    public static final UsuarioActual CURADOR =
+            new UsuarioActual(30L, "Dra. S", "s@signbb.local", Rol.MEDICO_CURADOR, "Fundación Canguro");
 
     private UsuariosPrueba() {
     }

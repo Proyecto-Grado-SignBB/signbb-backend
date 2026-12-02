@@ -55,7 +55,7 @@ public class ServicioAutoriaReglasImpl implements ServicioAutoriaReglas {
     @Transactional(readOnly = true)
     public List<ResumenBaseReglaDTO> listar(UsuarioActual usuario) {
         Sort orden = Sort.by(Sort.Direction.DESC, "actualizadoEn");
-        List<BorradorBaseReglaEntity> lista = usuario.esSupervisor() ? borradores.findAll(orden)
+        List<BorradorBaseReglaEntity> lista = usuario.esCurador() ? borradores.findAll(orden)
                 : borradores.findByAutorId(usuario.id(), orden);
         return lista.stream()
                 .filter(b -> !PoliticaAccesoBorradores.esBaseRaiz(b.getGrafoId()))

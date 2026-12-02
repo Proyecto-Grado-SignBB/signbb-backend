@@ -36,7 +36,7 @@ import tools.jackson.databind.ObjectMapper;
  * manifiesto {@code seed/demo/seed.json}.
  *
  * <p>
- * No crea el supervisor: lo hace {@code InicializadorSeguridad}. Tampoco crea
+ * No crea el curador: lo hace {@code InicializadorSeguridad}. Tampoco crea
  * el grafo raíz: lo hace {@code DatabaseInit}. Los subgrafos se publican con
  * {@link ServicioAutoria#publicar(Long)}, usando borradores reales, para que el
  * médico quede como autor y el contenido tenga versión, referencias en la raíz

@@ -8,15 +8,15 @@ import jakarta.validation.constraints.Size;
 import org.signbb.backend.config.PatronesTexto;
 
 /**
- * Cuenta clínica nueva, creada por un supervisor.
+ * Cuenta clínica nueva, creada por un curador.
  *
  * @param nombre      nombre del médico (será el autor de lo que cree)
  * @param correo      correo con el que va a ingresar
  * @param contrasena  contraseña inicial, al menos 8 caracteres
- * @param rol         MEDICO o MEDICO_SUPERVISOR
+ * @param rol         MEDICO o MEDICO_CURADOR
  * @param institucion institución del médico
  */
-@Schema(description = "Cuenta clínica nueva (solo MEDICO o MEDICO_SUPERVISOR)")
+@Schema(description = "Cuenta clínica nueva (solo MEDICO o MEDICO_CURADOR)")
 public record NuevoUsuarioRequest(
         @Size(max = 100, message = "El nombre no puede pasar de 100 caracteres.") @Pattern(regexp = PatronesTexto.UNA_LINEA, message = "El nombre no puede tener saltos de línea.") String nombre,
         @Size(max = 254, message = "El correo no puede pasar de 254 caracteres.") String correo,

@@ -20,7 +20,7 @@ import org.springframework.stereotype.Service;
  * Spring Security con la misma clave.
  *
  * <p>
- * Cuánto dura depende de la cuenta: médicos y supervisores, la duración
+ * Cuánto dura depende de la cuenta: médicos y curadores, la duración
  * clínica (8 h por defecto); un padre, 24 h, o 30 días si ingresó desde un
  * dispositivo seguro.
  */
@@ -59,7 +59,7 @@ public class ServicioTokens {
 
     /**
      * Emite un token para la cuenta. {@code dispositivoSeguro} solo cuenta para
-     * los padres: los médicos y supervisores siempre usan la duración clínica.
+     * los padres: los médicos y curadores siempre usan la duración clínica.
      */
     public TokenEmitido emitir(UsuarioEntity usuario, boolean dispositivoSeguro) {
         Instant ahora = Instant.now();

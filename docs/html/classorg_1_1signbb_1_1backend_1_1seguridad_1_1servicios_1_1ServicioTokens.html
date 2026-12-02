@@ -138,7 +138,7 @@ static final String&#160;</td><td class="memItemRight"><b>EMISOR</b> = &quot;sig
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
 <div class="textblock"><p>Emite el JWT de una sesión, firmado con HS256. </p>
 <p>Lleva <code class="JavaDocCode">sub</code> (id de la cuenta), <code class="JavaDocCode">rol</code> y <code class="JavaDocCode">nombre</code>; lo valida el resource server de Spring Security con la misma clave.</p>
-<p>Cuánto dura depende de la cuenta: médicos y supervisores, la duración clínica (8 h por defecto); un padre, 24 h, o 30 días si ingresó desde un dispositivo seguro. </p>
+<p>Cuánto dura depende de la cuenta: médicos y curadores, la duración clínica (8 h por defecto); un padre, 24 h, o 30 días si ingresó desde un dispositivo seguro. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones miembro</h2>
 <a id="a6f43d54dfa11ac96885d6aaa98e80a19" name="a6f43d54dfa11ac96885d6aaa98e80a19"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6f43d54dfa11ac96885d6aaa98e80a19">&#9670;&#160;</a></span>emitir()</h2>
@@ -160,7 +160,7 @@ static final String&#160;</td><td class="memItemRight"><b>EMISOR</b> = &quot;sig
 </div><div class="memdoc">
 
 <p>Emite un token para la cuenta. </p>
-<p><code class="JavaDocCode">dispositivoSeguro</code> solo cuenta para los padres: los médicos y supervisores siempre usan la duración clínica. </p>
+<p><code class="JavaDocCode">dispositivoSeguro</code> solo cuenta para los padres: los médicos y curadores siempre usan la duración clínica. </p>
 
 </div>
 </div>

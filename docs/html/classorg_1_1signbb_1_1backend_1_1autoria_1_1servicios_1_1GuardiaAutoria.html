@@ -127,7 +127,7 @@ void&#160;</td><td class="memItemRight"><b>leerSubgrafo</b> (Long id, UsuarioAct
 void&#160;</td><td class="memItemRight"><b>editarSubgrafo</b> (Long id, UsuarioActual usuario)</td></tr>
 <tr class="memdesc:aefe1ba4ea63141a5ed600a5f5c00946d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exige que el usuario sea el autor del subgrafo y que no esté en revisión. <br /></td></tr>
 <tr class="memitem:a4e82bac80574296932e85d7f284f30a3" id="r_a4e82bac80574296932e85d7f284f30a3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4e82bac80574296932e85d7f284f30a3">publicarSubgrafo</a> (Long id, UsuarioActual usuario)</td></tr>
-<tr class="memdesc:a4e82bac80574296932e85d7f284f30a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exige que el usuario sea un supervisor y el autor del subgrafo, y que no esté en revisión.  <br /></td></tr>
+<tr class="memdesc:a4e82bac80574296932e85d7f284f30a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exige que el usuario sea un curador y el autor del subgrafo, y que no esté en revisión.  <br /></td></tr>
 <tr class="memitem:a539b66ace973d734478835e7d6fb1c3a" id="r_a539b66ace973d734478835e7d6fb1c3a"><td class="memItemLeft"><a id="a539b66ace973d734478835e7d6fb1c3a" name="a539b66ace973d734478835e7d6fb1c3a"></a>
 void&#160;</td><td class="memItemRight"><b>autorSubgrafo</b> (Long id, UsuarioActual usuario)</td></tr>
 <tr class="memdesc:a539b66ace973d734478835e7d6fb1c3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exige que el usuario sea el autor del subgrafo, en cualquier estado: para enviarlo a revisión o retirarlo. <br /></td></tr>
@@ -138,7 +138,7 @@ void&#160;</td><td class="memItemRight"><b>leerBase</b> (Long id, UsuarioActual 
 void&#160;</td><td class="memItemRight"><b>editarBase</b> (Long id, UsuarioActual usuario)</td></tr>
 <tr class="memdesc:a77800415ce6330f0ff3c39b0fbaa9454"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exige que el usuario sea el autor de la base de reglas y que su subgrafo no esté en revisión. <br /></td></tr>
 <tr class="memitem:a8d46519c7b3162df3f660c27f81984d0" id="r_a8d46519c7b3162df3f660c27f81984d0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8d46519c7b3162df3f660c27f81984d0">crearBase</a> (String grafoId, UsuarioActual usuario)</td></tr>
-<tr class="memdesc:a8d46519c7b3162df3f660c27f81984d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exige que el usuario pueda crear la base de reglas de ese grafo: el autor de su subgrafo; para el grafo raíz o un grafo del sistema (sin borrador), solo un supervisor.  <br /></td></tr>
+<tr class="memdesc:a8d46519c7b3162df3f660c27f81984d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exige que el usuario pueda crear la base de reglas de ese grafo: el autor de su subgrafo; para el grafo raíz o un grafo del sistema (sin borrador), solo un curador.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Atributos públicos estáticos</h2></td></tr>
@@ -148,7 +148,7 @@ static final String&#160;</td><td class="memItemRight"><b>EN_REVISION</b> = &quo
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
 <div class="textblock"><p>Aplica <code><a class="el" href="classorg_1_1signbb_1_1backend_1_1autoria_1_1servicios_1_1PoliticaAccesoBorradores.html">PoliticaAccesoBorradores</a></code> antes de cada operación de la autoría: los controladores la llaman con el id y el usuario y, si no corresponde, responde 404 (no existe) o 403 (<code><a class="el" href="classorg_1_1signbb_1_1backend_1_1seguridad_1_1servicios_1_1AccesoDenegadoException.html">AccesoDenegadoException</a></code>). </p>
-<p>Así los servicios siguen recibiendo solo ids. Un subgrafo en revisión, y su base de reglas, no se editan: 422 hasta que el autor lo retire o un supervisor lo apruebe o rechace. </p>
+<p>Así los servicios siguen recibiendo solo ids. Un subgrafo en revisión, y su base de reglas, no se editan: 422 hasta que el autor lo retire o un curador lo apruebe o rechace. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones miembro</h2>
 <a id="a8d46519c7b3162df3f660c27f81984d0" name="a8d46519c7b3162df3f660c27f81984d0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8d46519c7b3162df3f660c27f81984d0">&#9670;&#160;</a></span>crearBase()</h2>
@@ -169,7 +169,7 @@ static final String&#160;</td><td class="memItemRight"><b>EN_REVISION</b> = &quo
       </table>
 </div><div class="memdoc">
 
-<p>Exige que el usuario pueda crear la base de reglas de ese grafo: el autor de su subgrafo; para el grafo raíz o un grafo del sistema (sin borrador), solo un supervisor. </p>
+<p>Exige que el usuario pueda crear la base de reglas de ese grafo: el autor de su subgrafo; para el grafo raíz o un grafo del sistema (sin borrador), solo un curador. </p>
 <p>Si el grafo no existe lo dice después el servicio. </p>
 
 </div>
@@ -193,7 +193,7 @@ static final String&#160;</td><td class="memItemRight"><b>EN_REVISION</b> = &quo
       </table>
 </div><div class="memdoc">
 
-<p>Exige que el usuario sea un supervisor y el autor del subgrafo, y que no esté en revisión. </p>
+<p>Exige que el usuario sea un curador y el autor del subgrafo, y que no esté en revisión. </p>
 <p>Si ya está publicado, solo lo deja republicar cuando su base de reglas tiene cambios sin publicar. </p>
 
 </div>

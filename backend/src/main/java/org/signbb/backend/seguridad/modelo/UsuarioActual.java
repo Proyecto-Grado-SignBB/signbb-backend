@@ -12,8 +12,8 @@ package org.signbb.backend.seguridad.modelo;
  */
 public record UsuarioActual(Long id, String nombre, String correo, Rol rol, String institucion) {
 
-    /** True si es médico supervisor. */
-    public boolean esSupervisor() {
-        return rol == Rol.MEDICO_SUPERVISOR;
+    /** True si es médico curador. */
+    public boolean esCurador() {
+        return rol == Rol.MEDICO_CURADOR;
     }
 }

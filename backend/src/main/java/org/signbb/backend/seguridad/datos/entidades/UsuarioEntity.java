@@ -18,7 +18,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * Cuenta de un usuario: padre, médico o médico supervisor. El correo se
+ * Cuenta de un usuario: padre, médico o médico curador. El correo se
  * guarda en minúsculas y la contraseña solo como hash BCrypt.
  *
  * <p>

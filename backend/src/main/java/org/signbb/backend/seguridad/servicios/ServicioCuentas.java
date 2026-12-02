@@ -13,7 +13,7 @@ import org.signbb.backend.seguridad.modelo.UsuarioActual;
 
 /**
  * Cuentas de usuario: registro de padres, ingreso y administración de las
- * cuentas clínicas por un supervisor.
+ * cuentas clínicas por un curador.
  *
  * <p>
  * MODIFICADO (2.4): se agrega {@link #guardarTelefonoPediatra}.
@@ -68,19 +68,19 @@ public interface ServicioCuentas {
     UsuarioDTO guardarTelefonoPediatra(UsuarioActual padre, String telefono);
 
     /**
-     * Crea una cuenta de médico o de supervisor.
+     * Crea una cuenta de médico o de curador.
      *
      * @throws CuentaInvalidaException si el rol es PADRE o los datos no sirven
      */
     UsuarioDTO crearClinico(NuevoUsuarioRequest request);
 
-    /** Las cuentas clínicas (médicos y supervisores), por nombre. */
+    /** Las cuentas clínicas (médicos y curadores), por nombre. */
     List<UsuarioDTO> listarClinicos();
 
     /**
      * Activa o desactiva una cuenta.
      *
-     * @throws CuentaInvalidaException si el supervisor intenta desactivarse
+     * @throws CuentaInvalidaException si el curador intenta desactivarse
      *                                 a sí mismo
      */
     UsuarioDTO cambiarActivo(Long id, boolean activo, UsuarioActual usuario);

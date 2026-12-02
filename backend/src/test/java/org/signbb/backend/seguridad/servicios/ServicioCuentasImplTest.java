@@ -152,7 +152,7 @@ class ServicioCuentasImplTest {
     }
 
     @Test
-    void elSupervisorCreaUnMedicoConSuInstitucion() {
+    void elCuradorCreaUnMedicoConSuInstitucion() {
         UsuarioDTO creado = servicio.crearClinico(
                 new NuevoUsuarioRequest("Dra. A", "a@clinica.co", "secreta123", Rol.MEDICO, " Fundación "));
 
@@ -171,18 +171,18 @@ class ServicioCuentasImplTest {
     }
 
     @Test
-    void elSupervisorNoPuedeDesactivarseASiMismo() {
-        UsuarioActual supervisor = new UsuarioActual(1L, "Sup", "s@x.co", Rol.MEDICO_SUPERVISOR, null);
+    void elCuradorNoPuedeDesactivarseASiMismo() {
+        UsuarioActual curador = new UsuarioActual(1L, "Sup", "s@x.co", Rol.MEDICO_CURADOR, null);
 
-        assertThrows(CuentaInvalidaException.class, () -> servicio.cambiarActivo(1L, false, supervisor));
+        assertThrows(CuentaInvalidaException.class, () -> servicio.cambiarActivo(1L, false, curador));
     }
 
     @Test
     void desactivarAOtraCuentaLaDejaInactiva() {
-        UsuarioActual supervisor = new UsuarioActual(1L, "Sup", "s@x.co", Rol.MEDICO_SUPERVISOR, null);
+        UsuarioActual curador = new UsuarioActual(1L, "Sup", "s@x.co", Rol.MEDICO_CURADOR, null);
         UsuarioEntity b = cuenta(6L, "b@clinica.co", "secreta123", Rol.MEDICO, true);
 
-        UsuarioDTO dto = servicio.cambiarActivo(6L, false, supervisor);
+        UsuarioDTO dto = servicio.cambiarActivo(6L, false, curador);
 
         assertFalse(dto.activo());
         assertFalse(b.isActivo());

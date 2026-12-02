@@ -37,6 +37,5 @@ var searchData=
   ['subgrafos_20clínicos_34',['6. Pendientes para tener completa la parte de subgrafos clínicos',['../md_docs_2autoria-subgrafos.html#autotoc_md98',1,'']]],
   ['subgrafos_20clínicos_3a_20qué_20se_20hizo_20y_20qué_20falta_35',['SignBB · Autoría de subgrafos clínicos: qué se hizo y qué falta',['../md_docs_2autoria-subgrafos.html',1,'']]],
   ['sugerida_3a_20«ictericia_20en_20la_20piel»_36',['Prueba sugerida: «Ictericia en la piel»',['../md_docs_2autoria-subgrafos.html#autotoc_md95',1,'']]],
-  ['suite_37',['suite',['../pruebas_autoria.html#autotoc_md1',1,'Mapa de la suite'],['../pruebas_navegacion.html#autotoc_md13',1,'Mapa de la suite'],['../pruebas_observaciones.html#autotoc_md24',1,'Mapa de la suite'],['../pruebas_reglas.html#autotoc_md30',1,'Mapa de la suite'],['../pruebas_seguridad.html#autotoc_md38',1,'Mapa de la suite']]],
-  ['supervisor_20inicial_20inicializadorseguridadtest_38',['Supervisor inicial (&lt;span class=&quot;tt&quot;&gt;InicializadorSeguridadTest&lt;/span&gt;)',['../pruebas_seguridad.html#autotoc_md43',1,'']]]
+  ['suite_37',['suite',['../pruebas_autoria.html#autotoc_md1',1,'Mapa de la suite'],['../pruebas_navegacion.html#autotoc_md13',1,'Mapa de la suite'],['../pruebas_observaciones.html#autotoc_md24',1,'Mapa de la suite'],['../pruebas_reglas.html#autotoc_md30',1,'Mapa de la suite'],['../pruebas_seguridad.html#autotoc_md38',1,'Mapa de la suite']]]
 ];

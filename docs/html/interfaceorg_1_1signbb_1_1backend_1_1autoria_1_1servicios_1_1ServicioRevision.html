@@ -130,19 +130,19 @@ Métodos públicos</h2></td></tr>
 <tr class="memdesc:a4fd60a0fb507d4049aa9cb3a71230165"><td class="mdescLeft">&#160;</td><td class="mdescRight">Envía el subgrafo a revisión.  <br /></td></tr>
 <tr class="memitem:a4f886a795b1cd8032549f89c2e2483e0" id="r_a4f886a795b1cd8032549f89c2e2483e0"><td class="memItemLeft">SubgrafoDTO&#160;</td><td class="memItemRight"><a class="el" href="#a4f886a795b1cd8032549f89c2e2483e0">retirar</a> (Long id)</td></tr>
 <tr class="memdesc:a4f886a795b1cd8032549f89c2e2483e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retira el subgrafo de revisión: vuelve a borrador, o a cambios sin publicar si ya tenía una publicación.  <br /></td></tr>
-<tr class="memitem:a342a3e73a7e8759a0d6cb4fca33d4c2e" id="r_a342a3e73a7e8759a0d6cb4fca33d4c2e"><td class="memItemLeft">List&lt; ResumenSubgrafoDTO &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a342a3e73a7e8759a0d6cb4fca33d4c2e">pendientes</a> (UsuarioActual supervisor)</td></tr>
-<tr class="memdesc:a342a3e73a7e8759a0d6cb4fca33d4c2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subgrafos en revisión de otros autores, del enviado hace más tiempo al más reciente.  <br /></td></tr>
-<tr class="memitem:ae97eb7e957ba9923feae7f4c0067ac90" id="r_ae97eb7e957ba9923feae7f4c0067ac90"><td class="memItemLeft">SubgrafoDTO&#160;</td><td class="memItemRight"><a class="el" href="#ae97eb7e957ba9923feae7f4c0067ac90">aprobar</a> (Long id, UsuarioActual supervisor)</td></tr>
-<tr class="memdesc:ae97eb7e957ba9923feae7f4c0067ac90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aprueba y publica el subgrafo con su base de reglas.  <br /></td></tr>
-<tr class="memitem:af1e80bffaa2b1ab5cfd929bedcb5d1fb" id="r_af1e80bffaa2b1ab5cfd929bedcb5d1fb"><td class="memItemLeft">SubgrafoDTO&#160;</td><td class="memItemRight"><a class="el" href="#af1e80bffaa2b1ab5cfd929bedcb5d1fb">rechazar</a> (Long id, String comentario, UsuarioActual supervisor)</td></tr>
-<tr class="memdesc:af1e80bffaa2b1ab5cfd929bedcb5d1fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rechaza el subgrafo con un comentario para el autor, que lo puede corregir y volver a enviar.  <br /></td></tr>
+<tr class="memitem:abb531e2a4a7123949bd022ba03470ca5" id="r_abb531e2a4a7123949bd022ba03470ca5"><td class="memItemLeft">List&lt; ResumenSubgrafoDTO &gt;&#160;</td><td class="memItemRight"><a class="el" href="#abb531e2a4a7123949bd022ba03470ca5">pendientes</a> (UsuarioActual curador)</td></tr>
+<tr class="memdesc:abb531e2a4a7123949bd022ba03470ca5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subgrafos en revisión de otros autores, del enviado hace más tiempo al más reciente.  <br /></td></tr>
+<tr class="memitem:a6cf8707559e80f46e8c682c90d2611e6" id="r_a6cf8707559e80f46e8c682c90d2611e6"><td class="memItemLeft">SubgrafoDTO&#160;</td><td class="memItemRight"><a class="el" href="#a6cf8707559e80f46e8c682c90d2611e6">aprobar</a> (Long id, UsuarioActual curador)</td></tr>
+<tr class="memdesc:a6cf8707559e80f46e8c682c90d2611e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aprueba y publica el subgrafo con su base de reglas.  <br /></td></tr>
+<tr class="memitem:a1f6a834ad746d5075aedd63246886bfd" id="r_a1f6a834ad746d5075aedd63246886bfd"><td class="memItemLeft">SubgrafoDTO&#160;</td><td class="memItemRight"><a class="el" href="#a1f6a834ad746d5075aedd63246886bfd">rechazar</a> (Long id, String comentario, UsuarioActual curador)</td></tr>
+<tr class="memdesc:a1f6a834ad746d5075aedd63246886bfd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rechaza el subgrafo con un comentario para el autor, que lo puede corregir y volver a enviar.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
 <div class="textblock"><p>Revisión de un subgrafo antes de publicarlo. </p>
-<p>El autor lo envía; un supervisor que no sea el autor lo aprueba, y así se publica, o lo rechaza con un comentario. Mientras está en revisión nadie lo edita. </p>
+<p>El autor lo envía; un curador que no sea el autor lo aprueba, y así se publica, o lo rechaza con un comentario. Mientras está en revisión nadie lo edita. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones miembro</h2>
-<a id="ae97eb7e957ba9923feae7f4c0067ac90" name="ae97eb7e957ba9923feae7f4c0067ac90"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae97eb7e957ba9923feae7f4c0067ac90">&#9670;&#160;</a></span>aprobar()</h2>
+<a id="a6cf8707559e80f46e8c682c90d2611e6" name="a6cf8707559e80f46e8c682c90d2611e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6cf8707559e80f46e8c682c90d2611e6">&#9670;&#160;</a></span>aprobar()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -155,7 +155,7 @@ Métodos públicos</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">UsuarioActual</td>          <td class="paramname"><span class="paramname"><em>supervisor</em></span>&#160;)</td>
+          <td class="paramtype">UsuarioActual</td>          <td class="paramname"><span class="paramname"><em>curador</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -164,12 +164,12 @@ Métodos públicos</h2></td></tr>
 <dl class="exception"><dt>Excepciones</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classorg_1_1signbb_1_1backend_1_1autoria_1_1servicios_1_1EdicionInvalidaException.html" title="Una edición del lienzo que no se puede aplicar (por ejemplo, una segunda primera pregunta o un enlace...">EdicionInvalidaException</a></td><td>si no está en revisión </td></tr>
-    <tr><td class="paramname"><a class="el" href="classorg_1_1signbb_1_1backend_1_1seguridad_1_1servicios_1_1AccesoDenegadoException.html" title="El usuario ingresó pero no puede hacer esa acción (por ejemplo, editar el subgrafo de otro médico o a...">org.signbb.backend.seguridad.servicios.AccesoDenegadoException</a></td><td>si el supervisor es el autor </td></tr>
+    <tr><td class="paramname"><a class="el" href="classorg_1_1signbb_1_1backend_1_1seguridad_1_1servicios_1_1AccesoDenegadoException.html" title="El usuario ingresó pero no puede hacer esa acción (por ejemplo, editar el subgrafo de otro médico o a...">org.signbb.backend.seguridad.servicios.AccesoDenegadoException</a></td><td>si el curador es el autor </td></tr>
   </table>
   </dd>
 </dl>
 
-<p>Implementado en <a class="el" href="classorg_1_1signbb_1_1backend_1_1autoria_1_1servicios_1_1ServicioRevisionImpl.html#a65217c9687f31dfb32725193db7248e9">org.signbb.backend.autoria.servicios.ServicioRevisionImpl</a>.</p>
+<p>Implementado en <a class="el" href="classorg_1_1signbb_1_1backend_1_1autoria_1_1servicios_1_1ServicioRevisionImpl.html#abf27bbadeefd56cc3d6ad65e4bfe81de">org.signbb.backend.autoria.servicios.ServicioRevisionImpl</a>.</p>
 
 </div>
 </div>
@@ -201,8 +201,8 @@ Métodos públicos</h2></td></tr>
 
 </div>
 </div>
-<a id="a342a3e73a7e8759a0d6cb4fca33d4c2e" name="a342a3e73a7e8759a0d6cb4fca33d4c2e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a342a3e73a7e8759a0d6cb4fca33d4c2e">&#9670;&#160;</a></span>pendientes()</h2>
+<a id="abb531e2a4a7123949bd022ba03470ca5" name="abb531e2a4a7123949bd022ba03470ca5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb531e2a4a7123949bd022ba03470ca5">&#9670;&#160;</a></span>pendientes()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -210,7 +210,7 @@ Métodos públicos</h2></td></tr>
         <tr>
           <td class="memname">List&lt; ResumenSubgrafoDTO &gt; org.signbb.backend.autoria.servicios.ServicioRevision.pendientes </td>
           <td>(</td>
-          <td class="paramtype">UsuarioActual</td>          <td class="paramname"><span class="paramname"><em>supervisor</em></span></td><td>)</td>
+          <td class="paramtype">UsuarioActual</td>          <td class="paramname"><span class="paramname"><em>curador</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -218,12 +218,12 @@ Métodos públicos</h2></td></tr>
 
 <p>Subgrafos en revisión de otros autores, del enviado hace más tiempo al más reciente. </p>
 
-<p>Implementado en <a class="el" href="classorg_1_1signbb_1_1backend_1_1autoria_1_1servicios_1_1ServicioRevisionImpl.html#a434e9864234994469758cdefd1653cce">org.signbb.backend.autoria.servicios.ServicioRevisionImpl</a>.</p>
+<p>Implementado en <a class="el" href="classorg_1_1signbb_1_1backend_1_1autoria_1_1servicios_1_1ServicioRevisionImpl.html#aed0b36c102a30c27ede05b004cba2c81">org.signbb.backend.autoria.servicios.ServicioRevisionImpl</a>.</p>
 
 </div>
 </div>
-<a id="af1e80bffaa2b1ab5cfd929bedcb5d1fb" name="af1e80bffaa2b1ab5cfd929bedcb5d1fb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af1e80bffaa2b1ab5cfd929bedcb5d1fb">&#9670;&#160;</a></span>rechazar()</h2>
+<a id="a1f6a834ad746d5075aedd63246886bfd" name="a1f6a834ad746d5075aedd63246886bfd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f6a834ad746d5075aedd63246886bfd">&#9670;&#160;</a></span>rechazar()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -241,7 +241,7 @@ Métodos públicos</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">UsuarioActual</td>          <td class="paramname"><span class="paramname"><em>supervisor</em></span>&#160;)</td>
+          <td class="paramtype">UsuarioActual</td>          <td class="paramname"><span class="paramname"><em>curador</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -250,12 +250,12 @@ Métodos públicos</h2></td></tr>
 <dl class="exception"><dt>Excepciones</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classorg_1_1signbb_1_1backend_1_1autoria_1_1servicios_1_1EdicionInvalidaException.html" title="Una edición del lienzo que no se puede aplicar (por ejemplo, una segunda primera pregunta o un enlace...">EdicionInvalidaException</a></td><td>si falta el comentario o no está en revisión </td></tr>
-    <tr><td class="paramname"><a class="el" href="classorg_1_1signbb_1_1backend_1_1seguridad_1_1servicios_1_1AccesoDenegadoException.html" title="El usuario ingresó pero no puede hacer esa acción (por ejemplo, editar el subgrafo de otro médico o a...">org.signbb.backend.seguridad.servicios.AccesoDenegadoException</a></td><td>si el supervisor es el autor </td></tr>
+    <tr><td class="paramname"><a class="el" href="classorg_1_1signbb_1_1backend_1_1seguridad_1_1servicios_1_1AccesoDenegadoException.html" title="El usuario ingresó pero no puede hacer esa acción (por ejemplo, editar el subgrafo de otro médico o a...">org.signbb.backend.seguridad.servicios.AccesoDenegadoException</a></td><td>si el curador es el autor </td></tr>
   </table>
   </dd>
 </dl>
 
-<p>Implementado en <a class="el" href="classorg_1_1signbb_1_1backend_1_1autoria_1_1servicios_1_1ServicioRevisionImpl.html#a4bd80202d2963e89e22677d30f84b0e3">org.signbb.backend.autoria.servicios.ServicioRevisionImpl</a>.</p>
+<p>Implementado en <a class="el" href="classorg_1_1signbb_1_1backend_1_1autoria_1_1servicios_1_1ServicioRevisionImpl.html#a1a575e1563480874462470a05c9d847a">org.signbb.backend.autoria.servicios.ServicioRevisionImpl</a>.</p>
 
 </div>
 </div>

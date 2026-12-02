@@ -62,7 +62,7 @@ public class BorradorBaseReglaEntity {
 
     /**
      * Cuenta del médico que creó la base: solo él la edita. Es {@code null} en
-     * las bases de antes del módulo de seguridad, que solo un supervisor puede
+     * las bases de antes del módulo de seguridad, que solo un curador puede
      * ver.
      */
     @Column(name = "autor_id")

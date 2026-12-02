@@ -129,7 +129,7 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:a53324a47657439038def928719277027" id="r_a53324a47657439038def928719277027"><td class="memItemLeft">List&lt; CategoriaDTO &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a53324a47657439038def928719277027">categorias</a> ()</td></tr>
 <tr class="memdesc:a53324a47657439038def928719277027"><td class="mdescLeft">&#160;</td><td class="mdescRight">Categorías del grafo raíz en las que se puede publicar.  <br /></td></tr>
 <tr class="memitem:a19b757207d2e541f129c4743567b3a86" id="r_a19b757207d2e541f129c4743567b3a86"><td class="memItemLeft">List&lt; ResumenSubgrafoDTO &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a19b757207d2e541f129c4743567b3a86">listar</a> (UsuarioActual usuario)</td></tr>
-<tr class="memdesc:a19b757207d2e541f129c4743567b3a86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borradores del último editado al primero: los del propio médico, o todos si es supervisor.  <br /></td></tr>
+<tr class="memdesc:a19b757207d2e541f129c4743567b3a86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borradores del último editado al primero: los del propio médico, o todos si es curador.  <br /></td></tr>
 <tr class="memitem:a81781f90b3536039cc7e344fa47c020f" id="r_a81781f90b3536039cc7e344fa47c020f"><td class="memItemLeft">SubgrafoDTO&#160;</td><td class="memItemRight"><a class="el" href="#a81781f90b3536039cc7e344fa47c020f">crear</a> (<a class="el" href="classorg_1_1signbb_1_1backend_1_1autoria_1_1controladores_1_1SubgrafoRequest.html">SubgrafoRequest</a> datos, UsuarioActual usuario)</td></tr>
 <tr class="memdesc:a81781f90b3536039cc7e344fa47c020f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea un borrador con el lienzo vacío.  <br /></td></tr>
 <tr class="memitem:a4af2ffe2c509b2a1070f2b5838c2cc0b" id="r_a4af2ffe2c509b2a1070f2b5838c2cc0b"><td class="memItemLeft">SubgrafoDTO&#160;</td><td class="memItemRight"><a class="el" href="#a4af2ffe2c509b2a1070f2b5838c2cc0b">obtener</a> (Long id)</td></tr>
@@ -455,7 +455,7 @@ Métodos públicos</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Borradores del último editado al primero: los del propio médico, o todos si es supervisor. </p>
+<p>Borradores del último editado al primero: los del propio médico, o todos si es curador. </p>
 
 <p>Implementado en <a class="el" href="classorg_1_1signbb_1_1backend_1_1autoria_1_1servicios_1_1ServicioAutoriaImpl.html#ae01635693b3112e17efd7faf9ebf7e0b">org.signbb.backend.autoria.servicios.ServicioAutoriaImpl</a>.</p>
 
@@ -498,7 +498,7 @@ Métodos públicos</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Publica el borrador. </p>
-<p>Lo usan la aprobación de una revisión y la publicación directa del supervisor autor; publica el subgrafo y su base de reglas en una sola acción.</p>
+<p>Lo usan la aprobación de una revisión y la publicación directa del curador autor; publica el subgrafo y su base de reglas en una sola acción.</p>
 <dl class="exception"><dt>Excepciones</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classorg_1_1signbb_1_1backend_1_1autoria_1_1servicios_1_1ContenidoInvalidoException.html" title="El borrador no se puede publicar: tiene avisos bloqueantes o el contenido compuesto (raíz + subgrafos...">ContenidoInvalidoException</a></td><td>si no se puede publicar (422 con los avisos) </td></tr>

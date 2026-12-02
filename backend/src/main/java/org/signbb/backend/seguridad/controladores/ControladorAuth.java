@@ -51,7 +51,7 @@ public class ControladorAuth {
     /** {@code POST /api/auth/registro}: registra un padre y abre su sesión (201). */
     @Operation(summary = "Registra un padre o acudiente",
             description = "Crea la cuenta con rol PADRE y devuelve la sesión abierta. "
-                    + "Las cuentas clínicas las crea un supervisor en /api/usuarios.")
+                    + "Las cuentas clínicas las crea un curador en /api/usuarios.")
     @SecurityRequirements
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Cuenta creada y sesión abierta"),

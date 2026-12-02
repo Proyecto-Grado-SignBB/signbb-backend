@@ -21,12 +21,12 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 
 /**
  * API REST de la revisión de subgrafos. El autor envía y retira; aprobar,
- * rechazar y la lista de pendientes son del supervisor (lo exige {@code
+ * rechazar y la lista de pendientes son del curador (lo exige {@code
  * ConfiguracionSeguridad}), que no puede revisar lo suyo.
  */
 @RestController
 @RequestMapping("/api/autoria")
-@Tag(name = "Revisión", description = "El médico envía su subgrafo a revisión; un supervisor que no "
+@Tag(name = "Revisión", description = "El médico envía su subgrafo a revisión; un curador que no "
         + "sea el autor lo aprueba (y se publica) o lo rechaza con un comentario.")
 public class ControladorRevision {
 
@@ -75,7 +75,7 @@ public class ControladorRevision {
 
     /** {@code GET /api/autoria/revisiones}: subgrafos en revisión de otros autores. */
     @Operation(summary = "Lista las revisiones pendientes",
-            description = "Solo supervisor. No incluye los suyos.")
+            description = "Solo curador. No incluye los suyos.")
     @ApiResponse(responseCode = "200", description = "Subgrafos en revisión")
     @GetMapping("/revisiones")
     public List<ResumenSubgrafoDTO> pendientes(UsuarioActual usuario) {
@@ -84,7 +84,7 @@ public class ControladorRevision {
 
     /** {@code POST /api/autoria/subgrafos/{id}/aprobar}: aprueba y publica. */
     @Operation(summary = "Aprueba y publica el subgrafo",
-            description = "Solo un supervisor que no sea el autor. Publica el subgrafo y su base de "
+            description = "Solo un curador que no sea el autor. Publica el subgrafo y su base de "
                     + "reglas en una sola acción.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Subgrafo publicado"),
@@ -101,7 +101,7 @@ public class ControladorRevision {
 
     /** {@code POST /api/autoria/subgrafos/{id}/rechazar}: lo devuelve al autor con un comentario. */
     @Operation(summary = "Rechaza el subgrafo",
-            description = "Solo un supervisor que no sea el autor. El comentario es obligatorio.")
+            description = "Solo un curador que no sea el autor. El comentario es obligatorio.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Subgrafo devuelto al autor con el comentario"),
             @ApiResponse(responseCode = "403", description = "Es el autor", content = @Content),

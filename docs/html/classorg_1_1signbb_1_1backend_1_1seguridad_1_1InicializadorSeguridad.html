@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classorg_1_1si
 </div><!--header-->
 <div class="contents">
 
-<p>Siembra el supervisor inicial al arrancar: si no existe ningún MEDICO_SUPERVISOR, crea uno con <code class="JavaDocCode">signbb.seguridad.supervisor-inicial.*</code> (variables <code class="JavaDocCode">SIGNBB_SUPERVISOR_CORREO</code> y <code class="JavaDocCode">SIGNBB_SUPERVISOR_CONTRASENA</code>).  
+<p>Siembra el curador inicial al arrancar: si no existe ningún MEDICO_CURADOR, crea uno con <code class="JavaDocCode">signbb.seguridad.curador-inicial.*</code> (variables <code class="JavaDocCode">SIGNBB_CURADOR_CORREO</code> y <code class="JavaDocCode">SIGNBB_CURADOR_CONTRASENA</code>).  
  <a href="#details">Más...</a></p>
 <div class="dynheader">
 Diagrama de herencia de org.signbb.backend.seguridad.InicializadorSeguridad</div>
@@ -123,15 +123,15 @@ Diagrama de herencia de org.signbb.backend.seguridad.InicializadorSeguridad</div
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
-<tr class="memitem:a60797372176b73249d54ecf11f84ba20" id="r_a60797372176b73249d54ecf11f84ba20"><td class="memItemLeft"><a id="a60797372176b73249d54ecf11f84ba20" name="a60797372176b73249d54ecf11f84ba20"></a>
-&#160;</td><td class="memItemRight"><b>InicializadorSeguridad</b> (<a class="el" href="interfaceorg_1_1signbb_1_1backend_1_1seguridad_1_1datos_1_1repositorios_1_1RepositorioUsuario.html">RepositorioUsuario</a> usuarios, PasswordEncoder codificador, @Value(&quot;${signbb.seguridad.supervisor-inicial.nombre:Supervisor SignBB}&quot;) String nombre, @Value(&quot;${signbb.seguridad.supervisor-inicial.correo}&quot;) String correo, @Value(&quot;${signbb.seguridad.supervisor-inicial.contrasena}&quot;) String contrasena)</td></tr>
-<tr class="memdesc:a60797372176b73249d54ecf11f84ba20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inyecta el repositorio, el codificador y los datos del supervisor inicial. <br /></td></tr>
+<tr class="memitem:a2d5655b6643d28592f84d39b33d32ff8" id="r_a2d5655b6643d28592f84d39b33d32ff8"><td class="memItemLeft"><a id="a2d5655b6643d28592f84d39b33d32ff8" name="a2d5655b6643d28592f84d39b33d32ff8"></a>
+&#160;</td><td class="memItemRight"><b>InicializadorSeguridad</b> (<a class="el" href="interfaceorg_1_1signbb_1_1backend_1_1seguridad_1_1datos_1_1repositorios_1_1RepositorioUsuario.html">RepositorioUsuario</a> usuarios, PasswordEncoder codificador, @Value(&quot;${signbb.seguridad.curador-inicial.nombre:Curador SignBB}&quot;) String nombre, @Value(&quot;${signbb.seguridad.curador-inicial.correo}&quot;) String correo, @Value(&quot;${signbb.seguridad.curador-inicial.contrasena}&quot;) String contrasena)</td></tr>
+<tr class="memdesc:a2d5655b6643d28592f84d39b33d32ff8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inyecta el repositorio, el codificador y los datos del curador inicial. <br /></td></tr>
 <tr class="memitem:ae86797963031276b575fa0d0f0a35b1f" id="r_ae86797963031276b575fa0d0f0a35b1f"><td class="memItemLeft"><a id="ae86797963031276b575fa0d0f0a35b1f" name="ae86797963031276b575fa0d0f0a35b1f"></a>
 void&#160;</td><td class="memItemRight"><b>run</b> (String... args)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
-<div class="textblock"><p>Siembra el supervisor inicial al arrancar: si no existe ningún MEDICO_SUPERVISOR, crea uno con <code class="JavaDocCode">signbb.seguridad.supervisor-inicial.*</code> (variables <code class="JavaDocCode">SIGNBB_SUPERVISOR_CORREO</code> y <code class="JavaDocCode">SIGNBB_SUPERVISOR_CONTRASENA</code>). </p>
-<p>Ese supervisor crea los médicos por <code class="JavaDocCode">POST /api/usuarios</code>. Si ya hay uno, no hace nada. </p>
+<div class="textblock"><p>Siembra el curador inicial al arrancar: si no existe ningún MEDICO_CURADOR, crea uno con <code class="JavaDocCode">signbb.seguridad.curador-inicial.*</code> (variables <code class="JavaDocCode">SIGNBB_CURADOR_CORREO</code> y <code class="JavaDocCode">SIGNBB_CURADOR_CONTRASENA</code>). </p>
+<p>Ese curador crea los médicos por <code class="JavaDocCode">POST /api/usuarios</code>. Si ya hay uno, no hace nada. </p>
 </div><hr/>La documentación de esta clase está generada del siguiente archivo:<ul>
 <li>backend/src/main/java/org/signbb/backend/seguridad/<b>InicializadorSeguridad.java</b></li>
 </ul>

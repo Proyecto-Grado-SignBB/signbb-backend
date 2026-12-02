@@ -20,7 +20,7 @@ public interface ServicioAutoriaReglas {
 
     /**
      * Borradores de bases de reglas del último editado al primero: los del
-     * propio médico, o todos si es supervisor.
+     * propio médico, o todos si es curador.
      */
     List<ResumenBaseReglaDTO> listar(UsuarioActual usuario);
 

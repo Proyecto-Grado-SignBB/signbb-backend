@@ -361,9 +361,9 @@ class ReglasAccesoIntegracionTest {
 
     @Test
     void unPadreNoPuedeCrearseComoMedico() throws Exception {
-        String supervisor = api.ingresar(ApiPrueba.SUPERVISOR, ApiPrueba.CLAVE_SUPERVISOR);
+        String curador = api.ingresar(ApiPrueba.CURADOR, ApiPrueba.CLAVE_CURADOR);
 
-        mvc.perform(conToken(post("/api/usuarios"), supervisor).contentType(MediaType.APPLICATION_JSON)
+        mvc.perform(conToken(post("/api/usuarios"), curador).contentType(MediaType.APPLICATION_JSON)
                 .content("{\"nombre\":\"X\",\"correo\":\"" + api.correo("x")
                         + "\",\"contrasena\":\"clave-larga\",\"rol\":\"PADRE\"}"))
                 .andExpect(status().is(422));
@@ -381,9 +381,9 @@ class ReglasAccesoIntegracionTest {
     @Test
     void elTokenDeUnaCuentaDesactivadaDejaDeServir() throws Exception {
         ApiPrueba.Cuenta medico = api.crearClinico("desactivado", "MEDICO");
-        String supervisor = api.ingresar(ApiPrueba.SUPERVISOR, ApiPrueba.CLAVE_SUPERVISOR);
+        String curador = api.ingresar(ApiPrueba.CURADOR, ApiPrueba.CLAVE_CURADOR);
 
-        mvc.perform(conToken(put("/api/usuarios/" + medico.id() + "/activo"), supervisor)
+        mvc.perform(conToken(put("/api/usuarios/" + medico.id() + "/activo"), curador)
                 .contentType(MediaType.APPLICATION_JSON).content("{\"activo\":false}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.activo").value(false));

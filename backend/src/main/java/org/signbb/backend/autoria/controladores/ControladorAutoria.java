@@ -30,15 +30,15 @@ import jakarta.validation.Valid;
  * borrador completo ({@link SubgrafoDTO}). Errores: 404 si el subgrafo, el
  * nodo o la respuesta no existen; 422 con {@link ErrorAutoriaDTO} si la
  * edición no es válida o el borrador no se puede publicar; 409 si otra
- * persona lo cambió al mismo tiempo. Lee el autor o un supervisor y edita
- * solo el autor ({@link GuardiaAutoria}); 403 si no. El supervisor autor
+ * persona lo cambió al mismo tiempo. Lee el autor o un curador y edita
+ * solo el autor ({@link GuardiaAutoria}); 403 si no. El curador autor
  * publica directamente con {@code POST /subgrafos/{id}/publicar}; el resto de
  * los médicos publica al aprobar su revisión ({@link ControladorRevision}).
  */
 @RestController
 @RequestMapping("/api/autoria")
 @Tag(name = "Autoría", description = "Lienzo del médico para armar y validar "
-        + "subgrafos clínicos. El supervisor autor los publica directamente; los demás médicos, "
+        + "subgrafos clínicos. El curador autor los publica directamente; los demás médicos, "
         + "al aprobar su revisión. Solo el autor edita. Las operaciones que editan devuelven el borrador completo. "
         + "Errores: 404 si el recurso no existe; 422 con {mensaje, avisos} si la edición "
         + "no es válida o el borrador no se puede publicar; 409 si otra persona lo cambió.")
@@ -230,16 +230,16 @@ public class ControladorAutoria {
     }
 
     /**
-     * {@code POST /api/autoria/subgrafos/{id}/publicar}: el supervisor autor
+     * {@code POST /api/autoria/subgrafos/{id}/publicar}: el curador autor
      * publica el subgrafo sin pasar por revisión.
      */
     @Operation(summary = "Publica directamente el subgrafo",
-            description = "Solo el supervisor autor. Publica el subgrafo y su base de reglas en una sola "
+            description = "Solo el curador autor. Publica el subgrafo y su base de reglas en una sola "
                     + "acción, sin enviarlo a revisión. Se permite desde BORRADOR o CAMBIOS_SIN_PUBLICAR, "
                     + "y también si ya está publicado pero sus reglas tienen cambios sin publicar.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Subgrafo publicado"),
-            @ApiResponse(responseCode = "403", description = "No es supervisor o no es el autor",
+            @ApiResponse(responseCode = "403", description = "No es curador o no es el autor",
                     content = @Content),
             @ApiResponse(responseCode = "404", description = "El subgrafo no existe",
                     content = @Content),
@@ -256,7 +256,7 @@ public class ControladorAutoria {
 
     /** {@code POST /api/autoria/subgrafos/{id}/despublicar}: retira el subgrafo y su base de reglas de la app. */
     @Operation(summary = "Despublica el subgrafo",
-            description = "Solo supervisor. Las cuidadoras que empiecen un recorrido nuevo ya no lo ven. Las que ya estaban "
+            description = "Solo curador. Las cuidadoras que empiecen un recorrido nuevo ya no lo ven. Las que ya estaban "
                     + "en medio de un recorrido lo terminan. Se retira también su base de reglas; el borrador "
                     + "del lienzo y el de reglas vuelven a BORRADOR con su documento intacto.")
     @ApiResponses({

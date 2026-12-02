@@ -98,7 +98,7 @@ public class ServicioAutoriaImpl implements ServicioAutoria {
     @Transactional(readOnly = true)
     public List<ResumenSubgrafoDTO> listar(UsuarioActual usuario) {
         Sort orden = Sort.by(Sort.Direction.DESC, "actualizadoEn");
-        List<BorradorSubgrafoEntity> lista = usuario.esSupervisor() ? borradores.findAll(orden)
+        List<BorradorSubgrafoEntity> lista = usuario.esCurador() ? borradores.findAll(orden)
                 : borradores.findByAutorId(usuario.id(), orden);
         return lista.stream()
                 .map(ResumenSubgrafoDTO::desde)

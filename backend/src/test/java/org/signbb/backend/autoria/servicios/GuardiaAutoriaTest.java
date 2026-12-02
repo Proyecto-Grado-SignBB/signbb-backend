@@ -8,7 +8,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 import static org.signbb.backend.seguridad.UsuariosPrueba.MEDICO_A;
 import static org.signbb.backend.seguridad.UsuariosPrueba.MEDICO_B;
-import static org.signbb.backend.seguridad.UsuariosPrueba.SUPERVISOR;
+import static org.signbb.backend.seguridad.UsuariosPrueba.CURADOR;
 
 import java.util.Optional;
 
@@ -49,7 +49,7 @@ class GuardiaAutoriaTest {
         BorradorBaseReglaEntity baseRaiz = new BorradorBaseReglaEntity();
         baseRaiz.setId(2L);
         baseRaiz.setGrafoId("grafo_raiz");
-        baseRaiz.setAutorId(SUPERVISOR.id());
+        baseRaiz.setAutorId(CURADOR.id());
         when(bases.findById(2L)).thenReturn(Optional.of(baseRaiz));
 
         guardia = new GuardiaAutoria(subgrafos, bases);
@@ -65,12 +65,12 @@ class GuardiaAutoriaTest {
     void elAutorPasaYLosDemasNoEditanSuSubgrafo() {
         assertDoesNotThrow(() -> guardia.editarSubgrafo(1L, MEDICO_A));
         assertThrows(AccesoDenegadoException.class, () -> guardia.editarSubgrafo(1L, MEDICO_B));
-        assertThrows(AccesoDenegadoException.class, () -> guardia.editarSubgrafo(1L, SUPERVISOR));
+        assertThrows(AccesoDenegadoException.class, () -> guardia.editarSubgrafo(1L, CURADOR));
     }
 
     @Test
-    void elSupervisorVeElSubgrafoDeOtroYOtroMedicoNo() {
-        assertDoesNotThrow(() -> guardia.leerSubgrafo(1L, SUPERVISOR));
+    void elCuradorVeElSubgrafoDeOtroYOtroMedicoNo() {
+        assertDoesNotThrow(() -> guardia.leerSubgrafo(1L, CURADOR));
         assertThrows(AccesoDenegadoException.class, () -> guardia.leerSubgrafo(1L, MEDICO_B));
     }
 
@@ -83,9 +83,9 @@ class GuardiaAutoriaTest {
     void laBaseSigueLaMismaPolitica() {
         Long id = BaseReglasFiebre.borrador(DocumentoBaseRegla.vacio()).getId();
         assertDoesNotThrow(() -> guardia.editarBase(id, MEDICO_A));
-        assertDoesNotThrow(() -> guardia.leerBase(id, SUPERVISOR));
+        assertDoesNotThrow(() -> guardia.leerBase(id, CURADOR));
         assertThrows(AccesoDenegadoException.class, () -> guardia.leerBase(id, MEDICO_B));
-        assertThrows(AccesoDenegadoException.class, () -> guardia.editarBase(id, SUPERVISOR));
+        assertThrows(AccesoDenegadoException.class, () -> guardia.editarBase(id, CURADOR));
     }
 
     @Test
@@ -107,16 +107,16 @@ class GuardiaAutoriaTest {
     }
 
     @Test
-    void enRevisionElAutorPuedeRetirarloYElSupervisorVerlo() {
+    void enRevisionElAutorPuedeRetirarloYElCuradorVerlo() {
         subgrafo.setEstado(EstadoBorrador.EN_REVISION);
 
         assertDoesNotThrow(() -> guardia.autorSubgrafo(1L, MEDICO_A));
-        assertDoesNotThrow(() -> guardia.leerSubgrafo(1L, SUPERVISOR));
+        assertDoesNotThrow(() -> guardia.leerSubgrafo(1L, CURADOR));
         assertThrows(AccesoDenegadoException.class, () -> guardia.autorSubgrafo(1L, MEDICO_B));
     }
 
     @Test
-    void elSupervisorNoPublicaDirectamenteLoDeOtroMedico() {
-        assertThrows(AccesoDenegadoException.class, () -> guardia.publicarSubgrafo(1L, SUPERVISOR));
+    void elCuradorNoPublicaDirectamenteLoDeOtroMedico() {
+        assertThrows(AccesoDenegadoException.class, () -> guardia.publicarSubgrafo(1L, CURADOR));
     }
 }

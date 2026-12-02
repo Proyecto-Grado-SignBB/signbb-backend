@@ -32,7 +32,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
  * @param publicadoEn    fecha de la última publicación, o {@code null}
  * @param puedeDescartar {@code true} si hay una copia de lo publicado a la que se puede volver
  * @param autorId        cuenta del autor, o {@code null} en borradores de antes de las cuentas
- * @param comentarioRevision comentario del supervisor si rechazó la última revisión, o {@code null}
+ * @param comentarioRevision comentario del curador si rechazó la última revisión, o {@code null}
  * @param revisadoEn     cuándo se aprobó o rechazó la última revisión, o {@code null}
  */
 @Schema(description = "Borrador completo: sus datos, el lienzo y los avisos. Lo devuelven "
@@ -58,7 +58,7 @@ public record SubgrafoDTO(
         boolean puedeDescartar,
         @Schema(description = "Id de la cuenta del autor, o nulo en borradores de antes de las cuentas")
         Long autorId,
-        @Schema(description = "Comentario del supervisor si rechazó la última revisión, o nulo")
+        @Schema(description = "Comentario del curador si rechazó la última revisión, o nulo")
         String comentarioRevision,
         @Schema(description = "Cuándo se aprobó o rechazó la última revisión, o nulo") Instant revisadoEn) {
 

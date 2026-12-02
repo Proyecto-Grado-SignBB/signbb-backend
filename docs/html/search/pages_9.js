@@ -46,5 +46,6 @@ var searchData=
   ['cu12_3a_20publicar_20y_20revisar_20publicadorsubgrafotest_20serviciorevisionimpltest_20guardiaautoriatest_20controladores_43',['CU08/CU12: publicar y revisar (&lt;span class=&quot;tt&quot;&gt;PublicadorSubgrafoTest&lt;/span&gt;, &lt;span class=&quot;tt&quot;&gt;ServicioRevisionImplTest&lt;/span&gt;, &lt;span class=&quot;tt&quot;&gt;GuardiaAutoriaTest&lt;/span&gt;, controladores)',['../pruebas_autoria.html#autotoc_md7',1,'']]],
   ['cuenta_44',['7. Cosas a tener en cuenta',['../md_docs_2autoria-subgrafos.html#autotoc_md102',1,'']]],
   ['cuentas_20serviciocuentasimpltest_45',['Cuentas (&lt;span class=&quot;tt&quot;&gt;ServicioCuentasImplTest&lt;/span&gt;)',['../pruebas_seguridad.html#autotoc_md41',1,'']]],
-  ['cuentas_20y_20seguridad_46',['Cuentas y seguridad',['../index.html#autotoc_md70',1,'']]]
+  ['cuentas_20y_20seguridad_46',['Cuentas y seguridad',['../index.html#autotoc_md70',1,'']]],
+  ['curador_20inicial_20inicializadorseguridadtest_47',['Curador inicial (&lt;span class=&quot;tt&quot;&gt;InicializadorSeguridadTest&lt;/span&gt;)',['../pruebas_seguridad.html#autotoc_md43',1,'']]]
 ];

@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('entorno_prueba
 <p>Este documento describe el entorno de datos que se siembra para las pruebas punto a punto y las demostraciones con expertos.</p>
 <p>El entorno está formado por:</p>
 <ul>
-<li>Un supervisor, creado por <span class="tt">InicializadorSeguridad</span> si no existe.</li>
+<li>Un curador, creado por <span class="tt">InicializadorSeguridad</span> si no existe.</li>
 <li>Un médico de ejemplo, autor de los cinco subgrafos y de sus bases de reglas.</li>
 <li>Un padre de ejemplo.</li>
 <li>El grafo raíz con seis categorías: cinco con subgrafo publicado y Temperatura sin subgrafo.</li>
@@ -128,13 +128,13 @@ Usuarios creados</h1>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Usuario  </th><th class="markdownTableHeadNone">Rol  </th><th class="markdownTableHeadNone">Correo  </th><th class="markdownTableHeadNone">Contraseña  </th><th class="markdownTableHeadNone">Institución  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Supervisor  </td><td class="markdownTableBodyNone"><span class="tt">MEDICO_SUPERVISOR</span>  </td><td class="markdownTableBodyNone"><span class="tt">supervisor@signbb.local</span>  </td><td class="markdownTableBodyNone"><span class="tt">Supervisor123</span>  </td><td class="markdownTableBodyNone">—  </td></tr>
+<td class="markdownTableBodyNone">Curador  </td><td class="markdownTableBodyNone"><span class="tt">MEDICO_CURADOR</span>  </td><td class="markdownTableBodyNone"><span class="tt">curador@signbb.local</span>  </td><td class="markdownTableBodyNone"><span class="tt">Curador123</span>  </td><td class="markdownTableBodyNone">—  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Médico ejemplo  </td><td class="markdownTableBodyNone"><span class="tt">MEDICO</span>  </td><td class="markdownTableBodyNone"><span class="tt">medico.ejemplo@signbb.local</span>  </td><td class="markdownTableBodyNone"><span class="tt">Medico123</span>  </td><td class="markdownTableBodyNone">Fundación Canguro  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Padre ejemplo  </td><td class="markdownTableBodyNone"><span class="tt">PADRE</span>  </td><td class="markdownTableBodyNone"><span class="tt">padre.ejemplo@signbb.local</span>  </td><td class="markdownTableBodyNone"><span class="tt">Padre123</span>  </td><td class="markdownTableBodyNone">—  </td></tr>
 </table>
-<p>El supervisor lo crea <span class="tt">InicializadorSeguridad</span> si no hay ninguno; el seed no lo duplica. Las contraseñas son de desarrollo: cámbialas fuera de la máquina local y no actives el seed en producción.</p>
+<p>El curador lo crea <span class="tt">InicializadorSeguridad</span> si no hay ninguno; el seed no lo duplica. Las contraseñas son de desarrollo: cámbialas fuera de la máquina local y no actives el seed en producción.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md104"></a>
 Cómo se ejecuta el seed</h1>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md105"></a>
@@ -335,7 +335,7 @@ Comprobaciones del seed</h2>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md123"></a>
 Notas</h1>
 <ul>
-<li>El seed no crea el supervisor; lo hace <span class="tt">InicializadorSeguridad</span>.</li>
+<li>El seed no crea el curador; lo hace <span class="tt">InicializadorSeguridad</span>.</li>
 <li>El seed no crea el grafo raíz; lo hace <span class="tt">DatabaseInit</span> con <span class="tt">backend/src/main/resources/static/grafo_sistema/grafo_raiz.json</span>.</li>
 <li>Los JSON del seed runtime están en <span class="tt">backend/src/main/resources/seed/demo/</span>. Las copias de <span class="tt">datos/</span> son para esta documentación y para los scripts.</li>
 <li>Si cambias los grafos en <span class="tt">grafo_sistema/</span>, copia los DOT/SVG/JSON a <span class="tt">docs/entorno-pruebas/</span> y ejecuta <span class="tt">scripts/regenerar_grafos.sh</span>. </li>

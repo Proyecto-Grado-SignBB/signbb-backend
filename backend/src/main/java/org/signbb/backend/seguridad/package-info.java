@@ -2,7 +2,7 @@
  * Módulo de seguridad: cuentas, roles y sesión con JWT. Hay tres roles
  * ({@link org.signbb.backend.seguridad.modelo.Rol}): el padre o acudiente que
  * hace los recorridos, el médico que arma subgrafos y reglas, y el médico
- * supervisor que revisa lo de los demás antes de publicarlo y administra las
+ * curador que revisa lo de los demás antes de publicarlo y administra las
  * cuentas clínicas.
  *
  * <p>

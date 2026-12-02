@@ -25,7 +25,7 @@ public interface ServicioAutoria {
 
     /**
      * Borradores del último editado al primero: los del propio médico, o
-     * todos si es supervisor.
+     * todos si es curador.
      */
     List<ResumenSubgrafoDTO> listar(UsuarioActual usuario);
 
@@ -61,7 +61,7 @@ public interface ServicioAutoria {
 
     /**
      * Publica el borrador. Lo usan la aprobación de una revisión y la
-     * publicación directa del supervisor autor; publica el subgrafo y su base
+     * publicación directa del curador autor; publica el subgrafo y su base
      * de reglas en una sola acción.
      *
      * @throws ContenidoInvalidoException si no se puede publicar (422 con los avisos)

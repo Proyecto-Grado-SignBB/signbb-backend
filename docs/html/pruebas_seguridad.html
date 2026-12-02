@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('pruebas_seguri
 <blockquote class="doxtable">
 <p>Índice general de la suite: <a class="el" href="pruebas.html" title="Pruebas del sistema">Pruebas del sistema</a>. </p>
 </blockquote>
-<p>Pruebas del paquete <span class="tt"><a class="el" href="namespaceorg_1_1signbb_1_1backend_1_1seguridad.html" title="Módulo de seguridad: cuentas, roles y sesión con JWT.">org.signbb.backend.seguridad</a></span>: cuentas, roles, login con JWT y la cadena de filtros que decide qué puede hacer cada rol. Los roles son <span class="tt">PADRE</span> (se registra solo y hace recorridos), <span class="tt">MEDICO</span> (arma grafos y reglas) y <span class="tt">MEDICO_SUPERVISOR</span> (además revisa lo de otros médicos y administra cuentas).</p>
+<p>Pruebas del paquete <span class="tt"><a class="el" href="namespaceorg_1_1signbb_1_1backend_1_1seguridad.html" title="Módulo de seguridad: cuentas, roles y sesión con JWT.">org.signbb.backend.seguridad</a></span>: cuentas, roles, login con JWT y la cadena de filtros que decide qué puede hacer cada rol. Los roles son <span class="tt">PADRE</span> (se registra solo y hace recorridos), <span class="tt">MEDICO</span> (arma grafos y reglas) y <span class="tt">MEDICO_CURADOR</span> (además revisa lo de otros médicos y administra cuentas).</p>
 <p>Las unitarias son JUnit 5 y Mockito, sin Spring, base de datos ni Redis. La de integración (<span class="tt">ReglasAccesoIntegracionTest</span>) levanta la aplicación completa con PostgreSQL y Redis, como el CI.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md38"></a>
 Mapa de la suite</h1>
@@ -123,7 +123,7 @@ Mapa de la suite</h1>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Paquete  </th><th class="markdownTableHeadNone">Clase  </th><th class="markdownTableHeadRight">Tests  </th><th class="markdownTableHeadNone">Qué cubre  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">servicios</span>  </td><td class="markdownTableBodyNone"><span class="tt">ServicioCuentasImplTest</span>  </td><td class="markdownTableBodyRight">15  </td><td class="markdownTableBodyNone">registro de padres, login, alta de médicos por el supervisor y activar o desactivar cuentas; el padre guarda, cambia o borra el teléfono de su pediatra y uno mal escrito da 422  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">servicios</span>  </td><td class="markdownTableBodyNone"><span class="tt">ServicioCuentasImplTest</span>  </td><td class="markdownTableBodyRight">15  </td><td class="markdownTableBodyNone">registro de padres, login, alta de médicos por el curador y activar o desactivar cuentas; el padre guarda, cambia o borra el teléfono de su pediatra y uno mal escrito da 422  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">servicios</span>  </td><td class="markdownTableBodyNone"><span class="tt">LimitadorIntentosTest</span>  </td><td class="markdownTableBodyRight">5  </td><td class="markdownTableBodyNone">límite por correo persistido en PostgreSQL: 5 fallos/15 min en ingreso, bloqueo vigente y vencido, clave hasheada  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -131,7 +131,7 @@ Mapa de la suite</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">servicios</span>  </td><td class="markdownTableBodyNone"><span class="tt">ConvertidorJwtUsuarioTest</span>  </td><td class="markdownTableBodyRight">2  </td><td class="markdownTableBodyNone">el token se traduce a <span class="tt">UsuarioActual</span> y una cuenta con sesiones cerradas da 401  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">(raíz)  </td><td class="markdownTableBodyNone"><span class="tt">InicializadorSeguridadTest</span>  </td><td class="markdownTableBodyRight">2  </td><td class="markdownTableBodyNone">el supervisor inicial se siembra una sola vez  </td></tr>
+<td class="markdownTableBodyNone">(raíz)  </td><td class="markdownTableBodyNone"><span class="tt">InicializadorSeguridadTest</span>  </td><td class="markdownTableBodyRight">2  </td><td class="markdownTableBodyNone">el curador inicial se siembra una sola vez  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">(raíz)  </td><td class="markdownTableBodyNone"><span class="tt">VerificadorSecretosProduccionTest</span>  </td><td class="markdownTableBodyRight">6  </td><td class="markdownTableBodyNone">en producción no se aceptan los valores de ejemplo, la documentación de la API activa ni el registro de SQL encendido; un entorno mal escrito impide arrancar  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -141,8 +141,8 @@ Mapa de la suite</h1>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
 Ayudas de prueba</h1>
 <ul>
-<li><span class="tt">UsuariosPrueba</span>: usuarios fijos (<span class="tt">MEDICO_A</span>, <span class="tt">MEDICO_B</span>, <span class="tt">SUPERVISOR</span>) y un resolvedor de <span class="tt">UsuarioActual</span> para los <span class="tt">standaloneSetup</span> de MockMvc, sin Spring Security.</li>
-<li><span class="tt">ApiPrueba</span>: MockMvc con la cadena de seguridad real; ingresa, registra padres, crea cuentas clínicas con el supervisor sembrado y borra al final las cuentas que creó.</li>
+<li><span class="tt">UsuariosPrueba</span>: usuarios fijos (<span class="tt">MEDICO_A</span>, <span class="tt">MEDICO_B</span>, <span class="tt">CURADOR</span>) y un resolvedor de <span class="tt">UsuarioActual</span> para los <span class="tt">standaloneSetup</span> de MockMvc, sin Spring Security.</li>
+<li><span class="tt">ApiPrueba</span>: MockMvc con la cadena de seguridad real; ingresa, registra padres, crea cuentas clínicas con el curador sembrado y borra al final las cuentas que creó.</li>
 <li><span class="tt">ReglasAccesoIntegracionTest</span> inserta el subgrafo de respiración del fixture si no hay contenido navegable y lo elimina al terminar: la siembra ya no carga subgrafos.</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md40"></a>
@@ -153,17 +153,17 @@ Cuentas (<span class="tt">ServicioCuentasImplTest</span>)</h2>
 <li><b>Registro de padres.</b> El correo se guarda en minúsculas y sin espacios y solo se guarda el hash BCrypt. Un correo repetido, un correo mal escrito o una contraseña de menos de 8 caracteres dan <b>422</b>.</li>
 <li><b>Login.</b> Con los datos correctos devuelve el token. Si la contraseña está mal, el correo no existe o la cuenta está inactiva, responde <b>401 con el mismo mensaje</b>, para no revelar cuál de las tres falló.</li>
 <li><b>Límite de intentos.</b> Los contadores viven en PostgreSQL, no en Redis. El ingreso se bloquea tras 5 fallos seguidos durante 15 minutos. Un ingreso correcto borra el contador de ingreso.</li>
-<li><b>Cuentas clínicas.</b> El supervisor crea médicos con su institución. Crear un <span class="tt">PADRE</span> (o sin rol) por esa vía da 422: los padres solo se registran solos. Un supervisor no puede desactivarse a sí mismo.</li>
+<li><b>Cuentas clínicas.</b> El curador crea médicos con su institución. Crear un <span class="tt">PADRE</span> (o sin rol) por esa vía da 422: los padres solo se registran solos. Un curador no puede desactivarse a sí mismo.</li>
 </ul>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md42"></a>
 Tokens (<span class="tt">ServicioTokensTest</span>)</h2>
 <p>El token se firma con HS256 y el resource server lo valida: se rechaza si venció o si se firmó con otra clave. Un secreto de menos de 32 bytes impide arrancar, para que nadie despliegue con una clave débil por descuido.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
-Supervisor inicial (<span class="tt">InicializadorSeguridadTest</span>)</h2>
-<p>Si no hay ningún <span class="tt">MEDICO_SUPERVISOR</span>, se crea uno con la contraseña cifrada. Si ya hay alguno, no hace nada, así que reiniciar el back no duplica cuentas.</p>
+Curador inicial (<span class="tt">InicializadorSeguridadTest</span>)</h2>
+<p>Si no hay ningún <span class="tt">MEDICO_CURADOR</span>, se crea uno con la contraseña cifrada. Si ya hay alguno, no hace nada, así que reiniciar el back no duplica cuentas.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
 Secretos de producción (<span class="tt">VerificadorSecretosProduccionTest</span>)</h2>
-<p>Con <span class="tt">SIGNBB_ENTORNO=produccion</span>, la app no arranca si el secreto JWT, la contraseña del supervisor inicial o las claves de Silo valen lo mismo que en desarrollo, o si Swagger y <span class="tt">/v3/api-docs</span> siguen activos (<span class="tt">SIGNBB_DOCS_ACTIVAS</span> distinto de <span class="tt">false</span>), o si el registro de SQL está encendido (<span class="tt">SIGNBB_SHOW_SQL=true</span>), y el mensaje nombra las variables sin mostrar los valores. Un entorno mal escrito también impide arrancar.</p>
+<p>Con <span class="tt">SIGNBB_ENTORNO=produccion</span>, la app no arranca si el secreto JWT, la contraseña del curador inicial o las claves de Silo valen lo mismo que en desarrollo, o si Swagger y <span class="tt">/v3/api-docs</span> siguen activos (<span class="tt">SIGNBB_DOCS_ACTIVAS</span> distinto de <span class="tt">false</span>), o si el registro de SQL está encendido (<span class="tt">SIGNBB_SHOW_SQL=true</span>), y el mensaje nombra las variables sin mostrar los valores. Un entorno mal escrito también impide arrancar.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
 Reglas de acceso (<span class="tt">ReglasAccesoIntegracionTest</span>)</h2>
 <p>Con la aplicación completa:</p>
