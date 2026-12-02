@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classorg_1_1si
 </div><!--header-->
 <div class="contents">
 
-<p>Usuarios fijos para los tests sin Spring Security: dos médicos, un supervisor, y un resolvedor que entrega siempre el mismo usuario a los controladores probados con <code class="JavaDocCode">MockMvcBuilders.standaloneSetup</code>.  
+<p>Usuarios fijos para los tests sin Spring Security: dos médicos, un curador, y un resolvedor que entrega siempre el mismo usuario a los controladores probados con <code class="JavaDocCode">MockMvcBuilders.standaloneSetup</code>.  
  <a href="#details">Más...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
@@ -127,12 +127,40 @@ Atributos públicos estáticos</h2></td></tr>
 <tr class="memdesc:a5651fa9b84c79fa728ed8b9e0a1f2bee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Médico autor de los borradores de los tests.  <br /></td></tr>
 <tr class="memitem:ab7ff080dfafa6359cd41e156e714e6db" id="r_ab7ff080dfafa6359cd41e156e714e6db"><td class="memItemLeft">static final UsuarioActual&#160;</td><td class="memItemRight"><a class="el" href="#ab7ff080dfafa6359cd41e156e714e6db">MEDICO_B</a></td></tr>
 <tr class="memdesc:ab7ff080dfafa6359cd41e156e714e6db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Otro médico, que no es autor.  <br /></td></tr>
-<tr class="memitem:a81c2fbb0f6a51707d5971cbc3ccf1cce" id="r_a81c2fbb0f6a51707d5971cbc3ccf1cce"><td class="memItemLeft">static final UsuarioActual&#160;</td><td class="memItemRight"><a class="el" href="#a81c2fbb0f6a51707d5971cbc3ccf1cce">SUPERVISOR</a></td></tr>
-<tr class="memdesc:a81c2fbb0f6a51707d5971cbc3ccf1cce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Supervisor que no es autor.  <br /></td></tr>
+<tr class="memitem:a8f2cbd116c4d2485b2ce1d6586a68b8f" id="r_a8f2cbd116c4d2485b2ce1d6586a68b8f"><td class="memItemLeft">static final UsuarioActual&#160;</td><td class="memItemRight"><a class="el" href="#a8f2cbd116c4d2485b2ce1d6586a68b8f">CURADOR</a></td></tr>
+<tr class="memdesc:a8f2cbd116c4d2485b2ce1d6586a68b8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Curador que no es autor.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
-<div class="textblock"><p>Usuarios fijos para los tests sin Spring Security: dos médicos, un supervisor, y un resolvedor que entrega siempre el mismo usuario a los controladores probados con <code class="JavaDocCode">MockMvcBuilders.standaloneSetup</code>. </p>
+<div class="textblock"><p>Usuarios fijos para los tests sin Spring Security: dos médicos, un curador, y un resolvedor que entrega siempre el mismo usuario a los controladores probados con <code class="JavaDocCode">MockMvcBuilders.standaloneSetup</code>. </p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Documentación de datos miembro</h2>
+<a id="a8f2cbd116c4d2485b2ce1d6586a68b8f" name="a8f2cbd116c4d2485b2ce1d6586a68b8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f2cbd116c4d2485b2ce1d6586a68b8f">&#9670;&#160;</a></span>CURADOR</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">final UsuarioActual org.signbb.backend.seguridad.UsuariosPrueba.CURADOR</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Valor inicial:</b><div class="fragment"><div class="line">                                  =</div>
+<div class="line"><span class="keyword">new</span> UsuarioActual(30L, <span class="stringliteral">&quot;Dra. S&quot;</span>, <span class="stringliteral">&quot;s@signbb.local&quot;</span>, <a class="code hl_class" href="enumorg_1_1signbb_1_1backend_1_1seguridad_1_1modelo_1_1Rol.html">Rol</a>.<a class="code hl_variable" href="enumorg_1_1signbb_1_1backend_1_1seguridad_1_1modelo_1_1Rol.html#a21e2591f09b51b058554b42a3cb29fad">MEDICO_CURADOR</a>, <span class="stringliteral">&quot;Fundación Canguro&quot;</span>)</div>
+<div class="ttc" id="aenumorg_1_1signbb_1_1backend_1_1seguridad_1_1modelo_1_1Rol_html"><div class="ttname"><a href="enumorg_1_1signbb_1_1backend_1_1seguridad_1_1modelo_1_1Rol.html">org.signbb.backend.seguridad.modelo.Rol</a></div><div class="ttdoc">Rol de una cuenta.</div><div class="ttdef"><b>Definición</b> Rol.java:11</div></div>
+<div class="ttc" id="aenumorg_1_1signbb_1_1backend_1_1seguridad_1_1modelo_1_1Rol_html_a21e2591f09b51b058554b42a3cb29fad"><div class="ttname"><a href="enumorg_1_1signbb_1_1backend_1_1seguridad_1_1modelo_1_1Rol.html#a21e2591f09b51b058554b42a3cb29fad">org.signbb.backend.seguridad.modelo.Rol.MEDICO_CURADOR</a></div><div class="ttdeci">MEDICO_CURADOR</div><div class="ttdoc">Médico curador: aprueba o rechaza lo de otros médicos y crea cuentas clínicas.</div><div class="ttdef"><b>Definición</b> Rol.java:17</div></div>
+</div><!-- fragment -->
+<p>Curador que no es autor. </p>
+
+</div>
+</div>
 <a id="a5651fa9b84c79fa728ed8b9e0a1f2bee" name="a5651fa9b84c79fa728ed8b9e0a1f2bee"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5651fa9b84c79fa728ed8b9e0a1f2bee">&#9670;&#160;</a></span>MEDICO_A</h2>
 
@@ -154,7 +182,6 @@ Atributos públicos estáticos</h2></td></tr>
 </div><div class="memdoc">
 <b>Valor inicial:</b><div class="fragment"><div class="line">                                   =</div>
 <div class="line"><span class="keyword">new</span> UsuarioActual(10L, <span class="stringliteral">&quot;Dra. A&quot;</span>, <span class="stringliteral">&quot;a@signbb.local&quot;</span>, <a class="code hl_class" href="enumorg_1_1signbb_1_1backend_1_1seguridad_1_1modelo_1_1Rol.html">Rol</a>.<a class="code hl_variable" href="enumorg_1_1signbb_1_1backend_1_1seguridad_1_1modelo_1_1Rol.html#aa6ad440cf08b9d6beb0c9cddd857dba3">MEDICO</a>, <span class="stringliteral">&quot;Fundación Canguro&quot;</span>)</div>
-<div class="ttc" id="aenumorg_1_1signbb_1_1backend_1_1seguridad_1_1modelo_1_1Rol_html"><div class="ttname"><a href="enumorg_1_1signbb_1_1backend_1_1seguridad_1_1modelo_1_1Rol.html">org.signbb.backend.seguridad.modelo.Rol</a></div><div class="ttdoc">Rol de una cuenta.</div><div class="ttdef"><b>Definición</b> Rol.java:11</div></div>
 <div class="ttc" id="aenumorg_1_1signbb_1_1backend_1_1seguridad_1_1modelo_1_1Rol_html_aa6ad440cf08b9d6beb0c9cddd857dba3"><div class="ttname"><a href="enumorg_1_1signbb_1_1backend_1_1seguridad_1_1modelo_1_1Rol.html#aa6ad440cf08b9d6beb0c9cddd857dba3">org.signbb.backend.seguridad.modelo.Rol.MEDICO</a></div><div class="ttdeci">MEDICO</div><div class="ttdoc">Médico: arma subgrafos y bases de reglas y los envía a revisión.</div><div class="ttdef"><b>Definición</b> Rol.java:15</div></div>
 </div><!-- fragment -->
 <p>Médico autor de los borradores de los tests. </p>
@@ -184,33 +211,6 @@ Atributos públicos estáticos</h2></td></tr>
 <div class="line"><span class="keyword">new</span> UsuarioActual(20L, <span class="stringliteral">&quot;Dr. B&quot;</span>, <span class="stringliteral">&quot;b@signbb.local&quot;</span>, <a class="code hl_class" href="enumorg_1_1signbb_1_1backend_1_1seguridad_1_1modelo_1_1Rol.html">Rol</a>.<a class="code hl_variable" href="enumorg_1_1signbb_1_1backend_1_1seguridad_1_1modelo_1_1Rol.html#aa6ad440cf08b9d6beb0c9cddd857dba3">MEDICO</a>, <span class="stringliteral">&quot;Hospital B&quot;</span>)</div>
 </div><!-- fragment -->
 <p>Otro médico, que no es autor. </p>
-
-</div>
-</div>
-<a id="a81c2fbb0f6a51707d5971cbc3ccf1cce" name="a81c2fbb0f6a51707d5971cbc3ccf1cce"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a81c2fbb0f6a51707d5971cbc3ccf1cce">&#9670;&#160;</a></span>SUPERVISOR</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">final UsuarioActual org.signbb.backend.seguridad.UsuariosPrueba.SUPERVISOR</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<b>Valor inicial:</b><div class="fragment"><div class="line">                                     =</div>
-<div class="line"><span class="keyword">new</span> UsuarioActual(30L, <span class="stringliteral">&quot;Dra. S&quot;</span>, <span class="stringliteral">&quot;s@signbb.local&quot;</span>, <a class="code hl_class" href="enumorg_1_1signbb_1_1backend_1_1seguridad_1_1modelo_1_1Rol.html">Rol</a>.<a class="code hl_variable" href="enumorg_1_1signbb_1_1backend_1_1seguridad_1_1modelo_1_1Rol.html#abc03142c6772eacfa35da055a01d0554">MEDICO_SUPERVISOR</a>, <span class="stringliteral">&quot;Fundación Canguro&quot;</span>)</div>
-<div class="ttc" id="aenumorg_1_1signbb_1_1backend_1_1seguridad_1_1modelo_1_1Rol_html_abc03142c6772eacfa35da055a01d0554"><div class="ttname"><a href="enumorg_1_1signbb_1_1backend_1_1seguridad_1_1modelo_1_1Rol.html#abc03142c6772eacfa35da055a01d0554">org.signbb.backend.seguridad.modelo.Rol.MEDICO_SUPERVISOR</a></div><div class="ttdeci">MEDICO_SUPERVISOR</div><div class="ttdoc">Médico supervisor: aprueba o rechaza lo de otros médicos y crea cuentas clínicas.</div><div class="ttdef"><b>Definición</b> Rol.java:17</div></div>
-</div><!-- fragment -->
-<p>Supervisor que no es autor. </p>
 
 </div>
 </div>

@@ -20,6 +20,6 @@ var namespaceorg_1_1signbb_1_1backend_1_1autoria_1_1controladores =
     [ "RechazoRequest", "namespaceorg_1_1signbb_1_1backend_1_1autoria_1_1controladores.html#a00e214023b9e48aff958a3cf650aa2e5", null ],
     [ "ReglaDTO", "namespaceorg_1_1signbb_1_1backend_1_1autoria_1_1controladores.html#ae0a0bcf1970f11d102a4c5fbaeff86aa", null ],
     [ "ResumenBaseReglaDTO", "namespaceorg_1_1signbb_1_1backend_1_1autoria_1_1controladores.html#ac9698644781b452bf1f3446f9c4b78cb", null ],
-    [ "ResumenSubgrafoDTO", "namespaceorg_1_1signbb_1_1backend_1_1autoria_1_1controladores.html#a857076afcf889dcbb5ae24ecf242e025", null ],
-    [ "SubgrafoDTO", "namespaceorg_1_1signbb_1_1backend_1_1autoria_1_1controladores.html#a4cfcaa9ba70d667d30e12394944fab24", null ]
+    [ "ResumenSubgrafoDTO", "namespaceorg_1_1signbb_1_1backend_1_1autoria_1_1controladores.html#a134dfe49e75af04076a0a454b017a6fc", null ],
+    [ "SubgrafoDTO", "namespaceorg_1_1signbb_1_1backend_1_1autoria_1_1controladores.html#a89fd216630e19d1f0064f2bff5ca252d", null ]
 ];

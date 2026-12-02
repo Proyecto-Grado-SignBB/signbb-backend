@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfaceorg_1
 </div><!--header-->
 <div class="contents">
 
-<p>Cuentas de usuario: registro de padres, ingreso y administración de las cuentas clínicas por un supervisor.  
+<p>Cuentas de usuario: registro de padres, ingreso y administración de las cuentas clínicas por un curador.  
  <a href="#details">Más...</a></p>
 <div class="dynheader">
 Diagrama de herencia de org.signbb.backend.seguridad.servicios.ServicioCuentas</div>
@@ -141,14 +141,14 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:aaeff4a049b1d1b2759d8dde605b9364d" id="r_aaeff4a049b1d1b2759d8dde605b9364d"><td class="memItemLeft">UsuarioDTO&#160;</td><td class="memItemRight"><a class="el" href="#aaeff4a049b1d1b2759d8dde605b9364d">guardarTelefonoPediatra</a> (UsuarioActual padre, String telefono)</td></tr>
 <tr class="memdesc:aaeff4a049b1d1b2759d8dde605b9364d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Guarda el teléfono del pediatra del padre; vacío o <code class="JavaDocCode">null</code> lo borra.  <br /></td></tr>
 <tr class="memitem:a400790654bb1050e19f44d9d09515435" id="r_a400790654bb1050e19f44d9d09515435"><td class="memItemLeft">UsuarioDTO&#160;</td><td class="memItemRight"><a class="el" href="#a400790654bb1050e19f44d9d09515435">crearClinico</a> (NuevoUsuarioRequest request)</td></tr>
-<tr class="memdesc:a400790654bb1050e19f44d9d09515435"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea una cuenta de médico o de supervisor.  <br /></td></tr>
+<tr class="memdesc:a400790654bb1050e19f44d9d09515435"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea una cuenta de médico o de curador.  <br /></td></tr>
 <tr class="memitem:a0e6d16cf1cc77512448287b19272f0af" id="r_a0e6d16cf1cc77512448287b19272f0af"><td class="memItemLeft">List&lt; UsuarioDTO &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a0e6d16cf1cc77512448287b19272f0af">listarClinicos</a> ()</td></tr>
-<tr class="memdesc:a0e6d16cf1cc77512448287b19272f0af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Las cuentas clínicas (médicos y supervisores), por nombre.  <br /></td></tr>
+<tr class="memdesc:a0e6d16cf1cc77512448287b19272f0af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Las cuentas clínicas (médicos y curadores), por nombre.  <br /></td></tr>
 <tr class="memitem:a48c7ed2221936f22f7390b93a083dacf" id="r_a48c7ed2221936f22f7390b93a083dacf"><td class="memItemLeft">UsuarioDTO&#160;</td><td class="memItemRight"><a class="el" href="#a48c7ed2221936f22f7390b93a083dacf">cambiarActivo</a> (Long id, boolean activo, UsuarioActual usuario)</td></tr>
 <tr class="memdesc:a48c7ed2221936f22f7390b93a083dacf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Activa o desactiva una cuenta.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
-<div class="textblock"><p>Cuentas de usuario: registro de padres, ingreso y administración de las cuentas clínicas por un supervisor. </p>
+<div class="textblock"><p>Cuentas de usuario: registro de padres, ingreso y administración de las cuentas clínicas por un curador. </p>
 <p>MODIFICADO (2.4): se agrega <code><a class="el" href="#aaeff4a049b1d1b2759d8dde605b9364d">guardarTelefonoPediatra</a></code>. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones miembro</h2>
 <a id="a48c7ed2221936f22f7390b93a083dacf" name="a48c7ed2221936f22f7390b93a083dacf"></a>
@@ -178,7 +178,7 @@ Métodos públicos</h2></td></tr>
 <p>Activa o desactiva una cuenta. </p>
 <dl class="exception"><dt>Excepciones</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classorg_1_1signbb_1_1backend_1_1seguridad_1_1servicios_1_1CuentaInvalidaException.html" title="Los datos de una cuenta nueva o de un cambio no se pueden aceptar (correo repetido,...">CuentaInvalidaException</a></td><td>si el supervisor intenta desactivarse a sí mismo </td></tr>
+    <tr><td class="paramname"><a class="el" href="classorg_1_1signbb_1_1backend_1_1seguridad_1_1servicios_1_1CuentaInvalidaException.html" title="Los datos de una cuenta nueva o de un cambio no se pueden aceptar (correo repetido,...">CuentaInvalidaException</a></td><td>si el curador intenta desactivarse a sí mismo </td></tr>
   </table>
   </dd>
 </dl>
@@ -229,7 +229,7 @@ Métodos públicos</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Crea una cuenta de médico o de supervisor. </p>
+<p>Crea una cuenta de médico o de curador. </p>
 <dl class="exception"><dt>Excepciones</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classorg_1_1signbb_1_1backend_1_1seguridad_1_1servicios_1_1CuentaInvalidaException.html" title="Los datos de una cuenta nueva o de un cambio no se pueden aceptar (correo repetido,...">CuentaInvalidaException</a></td><td>si el rol es PADRE o los datos no sirven </td></tr>
@@ -315,7 +315,7 @@ Métodos públicos</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Las cuentas clínicas (médicos y supervisores), por nombre. </p>
+<p>Las cuentas clínicas (médicos y curadores), por nombre. </p>
 
 <p>Implementado en <a class="el" href="classorg_1_1signbb_1_1backend_1_1seguridad_1_1servicios_1_1ServicioCuentasImpl.html#a4bfc6b94759d7ef3279d0fe183433f67">org.signbb.backend.seguridad.servicios.ServicioCuentasImpl</a>.</p>
 

@@ -127,7 +127,7 @@ ResponseEntity&lt; <a class="el" href="namespaceorg_1_1signbb_1_1backend_1_1medi
 <tr class="memdesc:ade793cd5d2398e14e3f03f79a2a0b67e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entrega una imagen publicada.  <br /></td></tr>
 <tr class="memitem:aafe50d9e80fad864f41221fbcc620e7d" id="r_aafe50d9e80fad864f41221fbcc620e7d"><td class="memItemLeft"><a id="aafe50d9e80fad864f41221fbcc620e7d" name="aafe50d9e80fad864f41221fbcc620e7d"></a>
 ResponseEntity&lt; byte[]&gt;&#160;</td><td class="memItemRight"><b>verBorrador</b> (@PathVariable String nombre)</td></tr>
-<tr class="memdesc:aafe50d9e80fad864f41221fbcc620e7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entrega una imagen al editor; requiere sesión de médico o supervisor. <br /></td></tr>
+<tr class="memdesc:aafe50d9e80fad864f41221fbcc620e7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entrega una imagen al editor; requiere sesión de médico o curador. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
 <div class="textblock"><p>Subir y ver las imágenes de las preguntas. </p>
@@ -137,7 +137,7 @@ ResponseEntity&lt; byte[]&gt;&#160;</td><td class="memItemRight"><b>verBorrador<
 <li>
 <code class="JavaDocCode">GET /media/{nombre}</code>: entrega una imagen publicada (la ven médico y cuidadora). 404 si no existe o solo está en un borrador. </li>
 <li>
-<code class="JavaDocCode">GET /api/autoria/imagenes/{nombre}</code>: entrega cualquier imagen al editor; requiere sesión de médico o supervisor. </li>
+<code class="JavaDocCode">GET /api/autoria/imagenes/{nombre}</code>: entrega cualquier imagen al editor; requiere sesión de médico o curador. </li>
 </ul>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones miembro</h2>
 <a id="ade793cd5d2398e14e3f03f79a2a0b67e" name="ade793cd5d2398e14e3f03f79a2a0b67e"></a>

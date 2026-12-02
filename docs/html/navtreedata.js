@@ -84,7 +84,7 @@ var NAVTREE =
       [ "Qué se prueba y por qué importa", "pruebas_seguridad.html#autotoc_md40", [
         [ "Cuentas (<span class=\"tt\">ServicioCuentasImplTest</span>)", "pruebas_seguridad.html#autotoc_md41", null ],
         [ "Tokens (<span class=\"tt\">ServicioTokensTest</span>)", "pruebas_seguridad.html#autotoc_md42", null ],
-        [ "Supervisor inicial (<span class=\"tt\">InicializadorSeguridadTest</span>)", "pruebas_seguridad.html#autotoc_md43", null ],
+        [ "Curador inicial (<span class=\"tt\">InicializadorSeguridadTest</span>)", "pruebas_seguridad.html#autotoc_md43", null ],
         [ "Secretos de producción (<span class=\"tt\">VerificadorSecretosProduccionTest</span>)", "pruebas_seguridad.html#autotoc_md44", null ],
         [ "Reglas de acceso (<span class=\"tt\">ReglasAccesoIntegracionTest</span>)", "pruebas_seguridad.html#autotoc_md45", null ]
       ] ],

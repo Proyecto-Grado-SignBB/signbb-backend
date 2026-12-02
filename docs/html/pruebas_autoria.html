@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('pruebas_autori
 <blockquote class="doxtable">
 <p>Índice general de la suite: <a class="el" href="pruebas.html" title="Pruebas del sistema">Pruebas del sistema</a>. </p>
 </blockquote>
-<p>Pruebas del paquete <span class="tt"><a class="el" href="namespaceorg_1_1signbb_1_1backend_1_1autoria.html" title="Módulo de autoría: el médico arma un subgrafo clínico en un lienzo (una pregunta y un &quot;+&quot; por cada re...">org.signbb.backend.autoria</a></span>, el que permite que un médico arme un subgrafo clínico en el lienzo, lo edite, defina sus reglas y lo envíe a revisión; y que un supervisor lo apruebe o lo rechace.</p>
+<p>Pruebas del paquete <span class="tt"><a class="el" href="namespaceorg_1_1signbb_1_1backend_1_1autoria.html" title="Módulo de autoría: el médico arma un subgrafo clínico en un lienzo (una pregunta y un &quot;+&quot; por cada re...">org.signbb.backend.autoria</a></span>, el que permite que un médico arme un subgrafo clínico en el lienzo, lo edite, defina sus reglas y lo envíe a revisión; y que un curador lo apruebe o lo rechace.</p>
 <p>Las unitarias son JUnit 5 y Mockito, sin Spring, base de datos ni Redis. La de integración (<span class="tt">AutoriaIntegracionTest</span>) levanta la aplicación completa con PostgreSQL y Redis, como el CI.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
 Enfoque</h1>
@@ -138,7 +138,7 @@ Mapa de la suite</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">servicios</span>  </td><td class="markdownTableBodyNone"><span class="tt">ServicioRevisionImplTest</span>  </td><td class="markdownTableBodyRight">10  </td><td class="markdownTableBodyNone">enviar, retirar, aprobar, rechazar y pendientes  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">servicios</span>  </td><td class="markdownTableBodyNone"><span class="tt">GuardiaAutoriaTest</span>  </td><td class="markdownTableBodyRight">8  </td><td class="markdownTableBodyNone">autor, otro médico, supervisor y revisión  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">servicios</span>  </td><td class="markdownTableBodyNone"><span class="tt">GuardiaAutoriaTest</span>  </td><td class="markdownTableBodyRight">8  </td><td class="markdownTableBodyNone">autor, otro médico, curador y revisión  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">servicios</span>  </td><td class="markdownTableBodyNone"><span class="tt">ServicioAutoriaReglasImplTest</span>  </td><td class="markdownTableBodyRight">7  </td><td class="markdownTableBodyNone">CRUD de la base de reglas y estados  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -203,8 +203,8 @@ CU08/CU12: publicar y revisar (<span class="tt">PublicadorSubgrafoTest</span>, <
 <li>Enviar a revisión valida los avisos y deja el borrador en revisión; retirar lo devuelve a borrador o a cambios sin publicar.</li>
 <li>Aprobar publica y guarda el revisor; nadie aprueba lo suyo.</li>
 <li>Rechazar exige comentario y devuelve el borrador con él.</li>
-<li>Las pendientes excluyen las del propio supervisor.</li>
-<li>Solo el autor edita su subgrafo; el supervisor puede leer y revisar.</li>
+<li>Las pendientes excluyen las del propio curador.</li>
+<li>Solo el autor edita su subgrafo; el curador puede leer y revisar.</li>
 </ul>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 API (<span class="tt">ControladorAutoriaTest</span>, <span class="tt">ControladorRevisionTest</span>)</h2>

@@ -8,5 +8,5 @@ var classorg_1_1signbb_1_1backend_1_1seguridad_1_1ApiPrueba =
     [ "ingresar", "classorg_1_1signbb_1_1backend_1_1seguridad_1_1ApiPrueba.html#ada433268759fe0bcb5418215d71d56c7", null ],
     [ "limpiar", "classorg_1_1signbb_1_1backend_1_1seguridad_1_1ApiPrueba.html#adaf6b735745e9313573584728f913946", null ],
     [ "registrarPadre", "classorg_1_1signbb_1_1backend_1_1seguridad_1_1ApiPrueba.html#a71118246d860ff754ea9744bc29a8c8b", null ],
-    [ "SUPERVISOR", "classorg_1_1signbb_1_1backend_1_1seguridad_1_1ApiPrueba.html#a71bfa26c23856cbddaebafdf5275cac0", null ]
+    [ "CURADOR", "classorg_1_1signbb_1_1backend_1_1seguridad_1_1ApiPrueba.html#a66ac75d310c7a3bd78ea51e21373632b", null ]
 ];

@@ -132,9 +132,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('md_docs_2autor
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">signbb-frontend</span>  </td><td class="markdownTableBodyNone"><span class="tt">autoria</span>  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone"><span class="tt">252fad0</span> (14-oct)  </td><td class="markdownTableBodyNone">Ya incluye <span class="tt">autoria-lienzo</span> y <span class="tt">autoria-reglas</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">signbb-backend</span>  </td><td class="markdownTableBodyNone"><span class="tt">seguridad</span>  </td><td class="markdownTableBodyNone"><span class="tt">autoria</span> (16-oct)  </td><td class="markdownTableBodyNone">(16-oct)  </td><td class="markdownTableBodyNone">CI verde. Cuentas, roles, autor, revisión del supervisor y recorrido del padre  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">signbb-backend</span>  </td><td class="markdownTableBodyNone"><span class="tt">seguridad</span>  </td><td class="markdownTableBodyNone"><span class="tt">autoria</span> (16-oct)  </td><td class="markdownTableBodyNone">(16-oct)  </td><td class="markdownTableBodyNone">CI verde. Cuentas, roles, autor, revisión del curador y recorrido del padre  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">signbb-frontend</span>  </td><td class="markdownTableBodyNone"><span class="tt">seguridad-front</span>  </td><td class="markdownTableBodyNone"><span class="tt">autoria</span> (16-oct)  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">Ingreso y autor tomado de la sesión. Sin pantallas de supervisor  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">signbb-frontend</span>  </td><td class="markdownTableBodyNone"><span class="tt">seguridad-front</span>  </td><td class="markdownTableBodyNone"><span class="tt">autoria</span> (16-oct)  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">Ingreso y autor tomado de la sesión. Sin pantallas de curador  </td></tr>
 </table>
 <ul>
 <li><b>La rama de trabajo es <span class="tt">autoria</span> en los dos repos.</b> <span class="tt">autoria-lienzo</span> y <span class="tt">autoria-reglas</span> ya están integradas ahí y no deben usarse para trabajo nuevo.</li>
@@ -155,7 +155,7 @@ Back (<span class="tt">signbb-backend</span>, rama <span class="tt">autoria</spa
 <li><b>Compilar y publicar</b> (<span class="tt">3733bad</span>):<ul>
 <li><span class="tt">CompiladorSubgrafo</span> convierte el lienzo en un <span class="tt">GrafoClinicoJson</span>. El peso es la mayor gravedad que llega al nodo, y el tipo de selección (única o múltiple) se respeta.</li>
 <li><span class="tt">PublicadorSubgrafo</span> guarda el subgrafo y agrega su opción y el nodo <span class="tt">ref_&lt;grafoId&gt;</span> en la pregunta puente del grafo raíz. Republicar no duplica nada.</li>
-<li><b>Publicar el subgrafo publica también su base de reglas</b>: la acción es única y atómica (si algo falla, no se publica ni el grafo ni las reglas). Las reglas no se publican por su cuenta desde la interfaz; si cambian las reglas, se republica el subgrafo. El supervisor que es autor puede publicarlo directamente; los demás médicos, al aprobar su revisión. Para el grafo raíz (que no tiene subgrafo) la base no se publica desde aquí. La publicación registra una sola versión, al final, con el grafo y las reglas ya publicados.</li>
+<li><b>Publicar el subgrafo publica también su base de reglas</b>: la acción es única y atómica (si algo falla, no se publica ni el grafo ni las reglas). Las reglas no se publican por su cuenta desde la interfaz; si cambian las reglas, se republica el subgrafo. El curador que es autor puede publicarlo directamente; los demás médicos, al aprobar su revisión. Para el grafo raíz (que no tiene subgrafo) la base no se publica desde aquí. La publicación registra una sola versión, al final, con el grafo y las reglas ya publicados.</li>
 <li><b>Validación cruzada</b>: si el médico borra un nodo que una regla usa como condición o destino, <span class="tt">ValidadorLienzoReglas</span> lo detecta, muestra un aviso bloqueante que enlaza a las reglas y evita publicar.</li>
 <li>Al publicar se invalida Redis y se recarga el <span class="tt">ContextoClinico</span>.</li>
 </ul>
@@ -219,14 +219,14 @@ Front (<span class="tt">signbb-frontend</span>, rama <span class="tt">autoria</s
 </ol>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md90"></a>
 4. API (<span class="tt">/api/autoria</span>)</h1>
-<p>En la rama <span class="tt">seguridad</span> todo <span class="tt">/api/autoria</span> pide token de <span class="tt">MEDICO</span> o <span class="tt">MEDICO_SUPERVISOR</span> (ver el README raíz). El autor y la institución salen de la cuenta: si el request los trae, se ignoran. Cada médico ve y edita solo lo suyo; un supervisor ve todo, pero solo edita y publica directamente lo propio.</p>
+<p>En la rama <span class="tt">seguridad</span> todo <span class="tt">/api/autoria</span> pide token de <span class="tt">MEDICO</span> o <span class="tt">MEDICO_CURADOR</span> (ver el README raíz). El autor y la institución salen de la cuenta: si el request los trae, se ignoran. Cada médico ve y edita solo lo suyo; un curador ve todo, pero solo edita y publica directamente lo propio.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Método  </th><th class="markdownTableHeadNone">Ruta  </th><th class="markdownTableHeadNone">Para qué  </th></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">GET  </td><td class="markdownTableBodyNone"><span class="tt">/categorias</span>  </td><td class="markdownTableBodyNone">Preguntas puente del grafo raíz  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">GET / POST  </td><td class="markdownTableBodyNone"><span class="tt">/subgrafos</span>  </td><td class="markdownTableBodyNone">Listar los propios (el supervisor, todos) / crear (nombre, puenteId, etiquetaOpcion)  </td></tr>
+<td class="markdownTableBodyNone">GET / POST  </td><td class="markdownTableBodyNone"><span class="tt">/subgrafos</span>  </td><td class="markdownTableBodyNone">Listar los propios (el curador, todos) / crear (nombre, puenteId, etiquetaOpcion)  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">GET / PUT / DELETE  </td><td class="markdownTableBodyNone"><span class="tt">/subgrafos/{id}</span>  </td><td class="markdownTableBodyNone">Ver / editar datos / borrar (solo si nunca se publicó)  </td></tr>
 <tr class="markdownTableRowEven">
@@ -242,17 +242,17 @@ Front (<span class="tt">signbb-frontend</span>, rama <span class="tt">autoria</s
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">POST  </td><td class="markdownTableBodyNone"><span class="tt">/subgrafos/{id}/retirar-revision</span>  </td><td class="markdownTableBodyNone">El autor lo retira de revisión para volver a editarlo  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">GET  </td><td class="markdownTableBodyNone"><span class="tt">/revisiones</span>  </td><td class="markdownTableBodyNone"><b>Supervisor:</b> subgrafos en revisión de otros autores  </td></tr>
+<td class="markdownTableBodyNone">GET  </td><td class="markdownTableBodyNone"><span class="tt">/revisiones</span>  </td><td class="markdownTableBodyNone"><b>Curador:</b> subgrafos en revisión de otros autores  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">POST  </td><td class="markdownTableBodyNone"><span class="tt">/subgrafos/{id}/aprobar</span>  </td><td class="markdownTableBodyNone"><b>Supervisor que no sea el autor:</b> publica el subgrafo <b>y su base de reglas</b>  </td></tr>
+<td class="markdownTableBodyNone">POST  </td><td class="markdownTableBodyNone"><span class="tt">/subgrafos/{id}/aprobar</span>  </td><td class="markdownTableBodyNone"><b>Curador que no sea el autor:</b> publica el subgrafo <b>y su base de reglas</b>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">POST  </td><td class="markdownTableBodyNone"><span class="tt">/subgrafos/{id}/publicar</span>  </td><td class="markdownTableBodyNone"><b>Supervisor autor:</b> publica directamente el subgrafo <b>y su base de reglas</b>, sin pasar por revisión. Se permite desde <span class="tt">BORRADOR</span> o <span class="tt">CAMBIOS_SIN_PUBLICAR</span>, y si solo cambiaron las reglas de uno ya publicado  </td></tr>
+<td class="markdownTableBodyNone">POST  </td><td class="markdownTableBodyNone"><span class="tt">/subgrafos/{id}/publicar</span>  </td><td class="markdownTableBodyNone"><b>Curador autor:</b> publica directamente el subgrafo <b>y su base de reglas</b>, sin pasar por revisión. Se permite desde <span class="tt">BORRADOR</span> o <span class="tt">CAMBIOS_SIN_PUBLICAR</span>, y si solo cambiaron las reglas de uno ya publicado  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">POST  </td><td class="markdownTableBodyNone"><span class="tt">/subgrafos/{id}/rechazar</span>  </td><td class="markdownTableBodyNone"><b>Supervisor que no sea el autor:</b> lo devuelve con <span class="tt">{"comentario"}</span> (obligatorio)  </td></tr>
+<td class="markdownTableBodyNone">POST  </td><td class="markdownTableBodyNone"><span class="tt">/subgrafos/{id}/rechazar</span>  </td><td class="markdownTableBodyNone"><b>Curador que no sea el autor:</b> lo devuelve con <span class="tt">{"comentario"}</span> (obligatorio)  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">POST  </td><td class="markdownTableBodyNone"><span class="tt">/subgrafos/{id}/descartar</span>  </td><td class="markdownTableBodyNone">Descartar los cambios sin publicar y volver a la última publicación  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">POST  </td><td class="markdownTableBodyNone"><span class="tt">/subgrafos/{id}/despublicar</span>  </td><td class="markdownTableBodyNone"><b>Supervisor.</b> Despublicar: quita el subgrafo y su base de reglas; los borradores (lienzo y reglas) vuelven a <span class="tt">BORRADOR</span> con su documento intacto (422 si no está publicado o si el contenido restante no es válido). Si era el último subgrafo de su categoría, la categoría deja de mostrarse; si no queda ninguno, la consulta queda no disponible  </td></tr>
+<td class="markdownTableBodyNone">POST  </td><td class="markdownTableBodyNone"><span class="tt">/subgrafos/{id}/despublicar</span>  </td><td class="markdownTableBodyNone"><b>Curador.</b> Despublicar: quita el subgrafo y su base de reglas; los borradores (lienzo y reglas) vuelven a <span class="tt">BORRADOR</span> con su documento intacto (422 si no está publicado o si el contenido restante no es válido). Si era el último subgrafo de su categoría, la categoría deja de mostrarse; si no queda ninguno, la consulta queda no disponible  </td></tr>
 </table>
 <p>Reglas (<span class="tt">/api/autoria/bases</span>):</p>
 <table class="markdownTable">
@@ -273,7 +273,7 @@ Front (<span class="tt">signbb-frontend</span>, rama <span class="tt">autoria</s
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">POST  </td><td class="markdownTableBodyNone"><span class="tt">/bases/{id}/descartar</span>  </td><td class="markdownTableBodyNone">Descartar los cambios sin publicar  </td></tr>
 </table>
-<p><span class="tt">POST /subgrafos/{id}/publicar</span> es exclusivo del supervisor autor: publica directamente el subgrafo y su base de reglas, sin revisión. La base de reglas no tiene un <span class="tt">POST /bases/{id}/publicar</span> propio: se publica con el subgrafo. El resto de los médicos publica al aprobar su revisión; si cambian solo las reglas de un subgrafo publicado, el supervisor puede republicarlo directamente y los demás lo envían a revisión.</p>
+<p><span class="tt">POST /subgrafos/{id}/publicar</span> es exclusivo del curador autor: publica directamente el subgrafo y su base de reglas, sin revisión. La base de reglas no tiene un <span class="tt">POST /bases/{id}/publicar</span> propio: se publica con el subgrafo. El resto de los médicos publica al aprobar su revisión; si cambian solo las reglas de un subgrafo publicado, el curador puede republicarlo directamente y los demás lo envían a revisión.</p>
 <p>La especificación completa está en <span class="tt">docs/api/openapi.yaml</span>.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md91"></a>
 5. Cómo probarlo en local</h1>
@@ -386,10 +386,10 @@ Imprescindibles</h2>
 </ul>
 <ul class="check">
 <li class="checked"><b>Módulo de seguridad</b> (back en la rama <span class="tt">seguridad</span>, front en <span class="tt">seguridad-front</span>; sin merge todavía):<ul>
-<li>login con JWT y roles <span class="tt">PADRE</span>, <span class="tt">MEDICO</span> y <span class="tt">MEDICO_SUPERVISOR</span>; toda la API pide token y CORS solo acepta los orígenes del front;</li>
+<li>login con JWT y roles <span class="tt">PADRE</span>, <span class="tt">MEDICO</span> y <span class="tt">MEDICO_CURADOR</span>; toda la API pide token y CORS solo acepta los orígenes del front;</li>
 <li>el autor y la institución salen de la cuenta, y «Mis subgrafos» filtra por autor;</li>
 <li>el recorrido queda ligado al padre que lo inició;</li>
-<li>la app incluye las pantallas de revisión y de cuentas del supervisor.</li>
+<li>la app incluye las pantallas de revisión y de cuentas del curador.</li>
 </ul>
 </li>
 <li class="unchecked"><b>Integrar las ramas.</b><ul>
@@ -414,7 +414,7 @@ Importantes</h2>
 <li class="unchecked"><b>Vista previa como cuidadora</b> antes de publicar: recorrer el subgrafo con el mismo motor sin publicarlo.</li>
 </ul>
 <ul class="check">
-<li class="checked"><b>Revisión clínica</b> antes de publicar (rama <span class="tt">seguridad</span>): el médico envía a revisión y un supervisor que no sea el autor aprueba (y eso publica) o rechaza con un comentario. El supervisor que es autor publica directamente sus propios grafos con <span class="tt">POST /subgrafos/{id}/publicar</span>.</li>
+<li class="checked"><b>Revisión clínica</b> antes de publicar (rama <span class="tt">seguridad</span>): el médico envía a revisión y un curador que no sea el autor aprueba (y eso publica) o rechaza con un comentario. El curador que es autor publica directamente sus propios grafos con <span class="tt">POST /subgrafos/{id}/publicar</span>.</li>
 </ul>
 <ul class="check">
 <li class="checked"><b>Limpieza de versiones del contenido e imágenes sin uso.</b> Una tarea diaria (3:30; <span class="tt">signbb.limpieza.cron</span>, se apaga con <span class="tt">signbb.limpieza.activa=false</span>) sin endpoint. Versiones: conserva las 20 más recientes (la vigente siempre) y las reemplazadas hace menos de 25 h; borra el resto de la base, de Redis y de la memoria. Imágenes: borra de Silo las que no están en ningún lienzo, copia publicada, grafo ni versión conservada, y nunca las subidas hace menos de 24 h ni archivos con otro nombre. Ante la duda no borra. Código en <span class="tt">mantenimiento/</span>.</li>
