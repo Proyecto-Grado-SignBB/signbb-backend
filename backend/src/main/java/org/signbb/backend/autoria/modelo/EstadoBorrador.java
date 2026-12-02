@@ -19,10 +19,10 @@ public enum EstadoBorrador {
     CAMBIOS_SIN_PUBLICAR,
 
     /**
-     * El autor lo envió a revisión: nadie lo edita hasta que un supervisor lo
+     * El autor lo envió a revisión: nadie lo edita hasta que un curador lo
      * apruebe (y se publique) o lo rechace, o el autor lo retire.
      */
-    @Schema(description = "Enviado a revisión: no se edita hasta que un supervisor lo apruebe o lo "
+    @Schema(description = "Enviado a revisión: no se edita hasta que un curador lo apruebe o lo "
             + "rechace, o el autor lo retire.")
     EN_REVISION
 }

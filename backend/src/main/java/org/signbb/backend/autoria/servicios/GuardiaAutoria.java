@@ -17,7 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
  * corresponde, responde 404 (no existe) o 403 ({@link
  * AccesoDenegadoException}). Así los servicios siguen recibiendo solo ids.
  * Un subgrafo en revisión, y su base de reglas, no se editan: 422 hasta que
- * el autor lo retire o un supervisor lo apruebe o rechace.
+ * el autor lo retire o un curador lo apruebe o rechace.
  */
 @Component
 @Transactional(readOnly = true)
@@ -50,14 +50,14 @@ public class GuardiaAutoria {
     }
 
     /**
-     * Exige que el usuario sea un supervisor y el autor del subgrafo, y que no
+     * Exige que el usuario sea un curador y el autor del subgrafo, y que no
      * esté en revisión. Si ya está publicado, solo lo deja republicar cuando su
      * base de reglas tiene cambios sin publicar.
      */
     public void publicarSubgrafo(Long id, UsuarioActual usuario) {
         BorradorSubgrafoEntity b = subgrafo(id);
-        if (!usuario.esSupervisor()) {
-            throw new AccesoDenegadoException("Solo un supervisor puede publicar directamente.");
+        if (!usuario.esCurador()) {
+            throw new AccesoDenegadoException("Solo un curador puede publicar directamente.");
         }
         if (!PoliticaAccesoBorradores.esAutor(b.getAutorId(), usuario)) {
             throw new AccesoDenegadoException("Solo puedes publicar directamente tus propios subgrafos.");
@@ -107,7 +107,7 @@ public class GuardiaAutoria {
     /**
      * Exige que el usuario pueda crear la base de reglas de ese grafo: el autor
      * de su subgrafo; para el grafo raíz o un grafo del sistema (sin borrador),
-     * solo un supervisor. Si el grafo no existe lo dice después el servicio.
+     * solo un curador. Si el grafo no existe lo dice después el servicio.
      */
     public void crearBase(String grafoId, UsuarioActual usuario) {
         if (PoliticaAccesoBorradores.esBaseRaiz(grafoId == null ? null : grafoId.strip())) {
@@ -119,9 +119,9 @@ public class GuardiaAutoria {
                 throw new AccesoDenegadoException("Solo el autor del subgrafo puede crear sus reglas.");
             }
             exigirFueraDeRevision(subgrafo);
-        } else if (grafoId != null && !grafoId.isBlank() && !usuario.esSupervisor()) {
+        } else if (grafoId != null && !grafoId.isBlank() && !usuario.esCurador()) {
             throw new AccesoDenegadoException("Las reglas del grafo raíz o de un grafo del sistema solo las "
-                    + "crea un supervisor.");
+                    + "crea un curador.");
         }
     }
 

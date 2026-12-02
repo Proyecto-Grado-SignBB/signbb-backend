@@ -68,7 +68,7 @@ public class BorradorSubgrafoEntity {
     /**
      * Cuenta del médico que creó el borrador: solo él lo edita. Es {@code null}
      * en los borradores de antes del módulo de seguridad, que solo un
-     * supervisor puede ver.
+     * curador puede ver.
      */
     @Column(name = "autor_id")
     private Long autorId;
@@ -100,7 +100,7 @@ public class BorradorSubgrafoEntity {
     /** Cuándo se envió a revisión por última vez, o {@code null}. */
     private Instant enviadoRevisionEn;
 
-    /** Supervisor que aprobó o rechazó la última revisión, o {@code null}. */
+    /** Curador que aprobó o rechazó la última revisión, o {@code null}. */
     @Column(name = "revisor_id")
     private Long revisorId;
 
@@ -108,7 +108,7 @@ public class BorradorSubgrafoEntity {
     private Instant revisadoEn;
 
     /**
-     * Comentario del supervisor al rechazar, para que el autor sepa qué
+     * Comentario del curador al rechazar, para que el autor sepa qué
      * corregir. Se borra al volver a enviarlo o al aprobarlo.
      */
     @Column(length = 2000)

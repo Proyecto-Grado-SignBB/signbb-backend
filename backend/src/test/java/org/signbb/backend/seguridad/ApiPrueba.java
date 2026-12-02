@@ -25,9 +25,9 @@ import com.jayway.jsonpath.JsonPath;
  */
 public class ApiPrueba {
 
-    /** Supervisor sembrado por {@link InicializadorSeguridad} con los valores de desarrollo. */
-    public static final String SUPERVISOR = "supervisor@signbb.local";
-    public static final String CLAVE_SUPERVISOR = "Supervisor123";
+    /** Curador sembrado por {@link InicializadorSeguridad} con los valores de desarrollo. */
+    public static final String CURADOR = "curador@signbb.local";
+    public static final String CLAVE_CURADOR = "Curador123";
     public static final String CLAVE = "clave-de-prueba";
 
     /**
@@ -86,10 +86,10 @@ public class ApiPrueba {
         return new Cuenta(idDe(correo), correo, JsonPath.read(r.getResponse().getContentAsString(), "$.token"));
     }
 
-    /** El supervisor sembrado crea una cuenta clínica (MEDICO o MEDICO_SUPERVISOR) y abre su sesión. */
+    /** El curador sembrado crea una cuenta clínica (MEDICO o MEDICO_CURADOR) y abre su sesión. */
     public Cuenta crearClinico(String nombre, String rol) throws Exception {
         String correo = correo(nombre);
-        MvcResult r = mvc.perform(conToken(post("/api/usuarios"), ingresar(SUPERVISOR, CLAVE_SUPERVISOR))
+        MvcResult r = mvc.perform(conToken(post("/api/usuarios"), ingresar(CURADOR, CLAVE_CURADOR))
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"nombre\":\"" + nombre + "\",\"correo\":\"" + correo + "\",\"contrasena\":\""
                         + CLAVE + "\",\"rol\":\"" + rol + "\",\"institucion\":\"Fundación Prueba\"}"))

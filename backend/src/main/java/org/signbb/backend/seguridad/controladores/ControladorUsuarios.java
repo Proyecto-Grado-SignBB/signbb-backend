@@ -25,14 +25,14 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 /**
- * API de cuentas clínicas, solo para supervisores (la regla está en {@code
- * ConfiguracionSeguridad}): crear médicos y supervisores, listarlos y
+ * API de cuentas clínicas, solo para curadores (la regla está en {@code
+ * ConfiguracionSeguridad}): crear médicos y curadores, listarlos y
  * activarlos o desactivarlos.
  */
 @RestController
 @RequestMapping("/api/usuarios")
-@Tag(name = "Usuarios", description = "Cuentas clínicas (solo MEDICO_SUPERVISOR): crear médicos "
-        + "y supervisores, listarlos y activarlos o desactivarlos.")
+@Tag(name = "Usuarios", description = "Cuentas clínicas (solo MEDICO_CURADOR): crear médicos "
+        + "y curadores, listarlos y activarlos o desactivarlos.")
 public class ControladorUsuarios {
 
     private final ServicioCuentas cuentas;
@@ -44,10 +44,10 @@ public class ControladorUsuarios {
 
     /** {@code POST /api/usuarios}: crea una cuenta clínica (201). */
     @Operation(summary = "Crea una cuenta clínica",
-            description = "El rol debe ser MEDICO o MEDICO_SUPERVISOR.")
+            description = "El rol debe ser MEDICO o MEDICO_CURADOR.")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Cuenta creada"),
-            @ApiResponse(responseCode = "403", description = "Quien llama no es supervisor",
+            @ApiResponse(responseCode = "403", description = "Quien llama no es curador",
                     content = @Content(mediaType = "application/json",
                             schema = @Schema(implementation = ErrorAutoriaDTO.class))),
             @ApiResponse(responseCode = "422", description = "Rol PADRE, correo repetido, contraseña corta "
@@ -61,7 +61,7 @@ public class ControladorUsuarios {
     }
 
     /** {@code GET /api/usuarios}: cuentas clínicas por nombre. */
-    @Operation(summary = "Lista las cuentas clínicas", description = "Médicos y supervisores, por nombre.")
+    @Operation(summary = "Lista las cuentas clínicas", description = "Médicos y curadores, por nombre.")
     @ApiResponse(responseCode = "200", description = "Las cuentas")
     @GetMapping
     public List<UsuarioDTO> listar() {
@@ -71,7 +71,7 @@ public class ControladorUsuarios {
     /** {@code PUT /api/usuarios/{id}/activo}: activa o desactiva una cuenta. */
     @Operation(summary = "Activa o desactiva una cuenta",
             description = "Una cuenta inactiva no puede ingresar y sus tokens dejan de servir. "
-                    + "Un supervisor no puede desactivarse a sí mismo.")
+                    + "Un curador no puede desactivarse a sí mismo.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Cuenta actualizada"),
             @ApiResponse(responseCode = "404", description = "La cuenta no existe", content = @Content),

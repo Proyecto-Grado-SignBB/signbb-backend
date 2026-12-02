@@ -4,7 +4,7 @@
 
 Pruebas del paquete `org.signbb.backend.autoria`, el que permite que un médico
 arme un subgrafo clínico en el lienzo, lo edite, defina sus reglas y lo envíe a
-revisión; y que un supervisor lo apruebe o lo rechace.
+revisión; y que un curador lo apruebe o lo rechace.
 
 Las unitarias son JUnit 5 y Mockito, sin Spring, base de datos ni Redis. La de
 integración (`AutoriaIntegracionTest`) levanta la aplicación completa con
@@ -28,7 +28,7 @@ variantes de 404 y detalles de caché.
 | `servicios` | `PublicadorSubgrafoTest` | 12 | publicar, enlazar el puente, recomponer, despublicar y versionar |
 | `servicios` | `ServicioAutoriaImplTest` | 19 | categorías, borradores, autor, estados, publicar, descartar y despublicar |
 | `servicios` | `ServicioRevisionImplTest` | 10 | enviar, retirar, aprobar, rechazar y pendientes |
-| `servicios` | `GuardiaAutoriaTest` | 8 | autor, otro médico, supervisor y revisión |
+| `servicios` | `GuardiaAutoriaTest` | 8 | autor, otro médico, curador y revisión |
 | `servicios` | `ServicioAutoriaReglasImplTest` | 7 | CRUD de la base de reglas y estados |
 | `servicios` | `PublicadorReglaTest` | 5 | publicar/reemplazar la base de reglas |
 | `servicios` | `CompiladorReglasTest` | 3 | borrador de reglas → `BaseReglasJson` (FND, niveles) |
@@ -94,8 +94,8 @@ lienzo de fiebre del deck:
   lo devuelve a borrador o a cambios sin publicar.
 - Aprobar publica y guarda el revisor; nadie aprueba lo suyo.
 - Rechazar exige comentario y devuelve el borrador con él.
-- Las pendientes excluyen las del propio supervisor.
-- Solo el autor edita su subgrafo; el supervisor puede leer y revisar.
+- Las pendientes excluyen las del propio curador.
+- Solo el autor edita su subgrafo; el curador puede leer y revisar.
 
 ### API (`ControladorAutoriaTest`, `ControladorRevisionTest`)
 - Crear responde 201, borrar 204 y una edición inválida 422 con

@@ -20,8 +20,8 @@ Cada subgrafo puede tener además su **base de reglas clínicas** (reglas de ala
 |---|---|---|---|---|
 | `signbb-backend` | `autoria` | `navegacion` | `bb93375` (14-oct) | CI verde. Ya incluye `autoria-reglas` |
 | `signbb-frontend` | `autoria` | — | `252fad0` (14-oct) | Ya incluye `autoria-lienzo` y `autoria-reglas` |
-| `signbb-backend` | `seguridad` | `autoria` (16-oct) | (16-oct) | CI verde. Cuentas, roles, autor, revisión del supervisor y recorrido del padre |
-| `signbb-frontend` | `seguridad-front` | `autoria` (16-oct) | — | Ingreso y autor tomado de la sesión. Sin pantallas de supervisor |
+| `signbb-backend` | `seguridad` | `autoria` (16-oct) | (16-oct) | CI verde. Cuentas, roles, autor, revisión del curador y recorrido del padre |
+| `signbb-frontend` | `seguridad-front` | `autoria` (16-oct) | — | Ingreso y autor tomado de la sesión. Sin pantallas de curador |
 
 - **La rama de trabajo es `autoria` en los dos repos.** `autoria-lienzo` y `autoria-reglas` ya están integradas ahí y no deben usarse para trabajo nuevo.
 - **No se ha hecho merge** de `autoria` hacia `navegacion`, `develop` ni `main`.
@@ -37,7 +37,7 @@ Cada subgrafo puede tener además su **base de reglas clínicas** (reglas de ala
 3. **Compilar y publicar** (`3733bad`):
    - `CompiladorSubgrafo` convierte el lienzo en un `GrafoClinicoJson`. El peso es la mayor gravedad que llega al nodo, y el tipo de selección (única o múltiple) se respeta.
    - `PublicadorSubgrafo` guarda el subgrafo y agrega su opción y el nodo `ref_<grafoId>` en la pregunta puente del grafo raíz. Republicar no duplica nada.
-   - **Publicar el subgrafo publica también su base de reglas**: la acción es única y atómica (si algo falla, no se publica ni el grafo ni las reglas). Las reglas no se publican por su cuenta desde la interfaz; si cambian las reglas, se republica el subgrafo. El supervisor que es autor puede publicarlo directamente; los demás médicos, al aprobar su revisión. Para el grafo raíz (que no tiene subgrafo) la base no se publica desde aquí. La publicación registra una sola versión, al final, con el grafo y las reglas ya publicados.
+   - **Publicar el subgrafo publica también su base de reglas**: la acción es única y atómica (si algo falla, no se publica ni el grafo ni las reglas). Las reglas no se publican por su cuenta desde la interfaz; si cambian las reglas, se republica el subgrafo. El curador que es autor puede publicarlo directamente; los demás médicos, al aprobar su revisión. Para el grafo raíz (que no tiene subgrafo) la base no se publica desde aquí. La publicación registra una sola versión, al final, con el grafo y las reglas ya publicados.
    - **Validación cruzada**: si el médico borra un nodo que una regla usa como condición o destino, `ValidadorLienzoReglas` lo detecta, muestra un aviso bloqueante que enlaza a las reglas y evita publicar.
    - Al publicar se invalida Redis y se recarga el `ContextoClinico`.
 4. **API `/api/autoria`** (`703ecc4`). Ver la tabla de la sección 4.
@@ -82,14 +82,14 @@ Cada subgrafo puede tener además su **base de reglas clínicas** (reglas de ala
 ## 4. API (`/api/autoria`)
 
 En la rama `seguridad` todo `/api/autoria` pide token de `MEDICO` o
-`MEDICO_SUPERVISOR` (ver el README raíz). El autor y la institución salen de la
+`MEDICO_CURADOR` (ver el README raíz). El autor y la institución salen de la
 cuenta: si el request los trae, se ignoran. Cada médico ve y edita solo lo suyo;
-un supervisor ve todo, pero solo edita y publica directamente lo propio.
+un curador ve todo, pero solo edita y publica directamente lo propio.
 
 | Método | Ruta | Para qué |
 |---|---|---|
 | GET | `/categorias` | Preguntas puente del grafo raíz |
-| GET / POST | `/subgrafos` | Listar los propios (el supervisor, todos) / crear (nombre, puenteId, etiquetaOpcion) |
+| GET / POST | `/subgrafos` | Listar los propios (el curador, todos) / crear (nombre, puenteId, etiquetaOpcion) |
 | GET / PUT / DELETE | `/subgrafos/{id}` | Ver / editar datos / borrar (solo si nunca se publicó) |
 | POST | `/subgrafos/{id}/nodos` | Crear nodo (el "+") |
 | PUT / DELETE | `/subgrafos/{id}/nodos/{nodoId}` | Editar / eliminar nodo |
@@ -97,12 +97,12 @@ un supervisor ve todo, pero solo edita y publica directamente lo propio.
 | GET | `/subgrafos/{id}/avisos` | Avisos actuales |
 | POST | `/subgrafos/{id}/enviar-revision` | El autor lo envía a revisión (422 con avisos del lienzo y de las reglas si hay bloqueantes). Mientras está en revisión no se edita el subgrafo ni su base |
 | POST | `/subgrafos/{id}/retirar-revision` | El autor lo retira de revisión para volver a editarlo |
-| GET | `/revisiones` | **Supervisor:** subgrafos en revisión de otros autores |
-| POST | `/subgrafos/{id}/aprobar` | **Supervisor que no sea el autor:** publica el subgrafo **y su base de reglas** |
-| POST | `/subgrafos/{id}/publicar` | **Supervisor autor:** publica directamente el subgrafo **y su base de reglas**, sin pasar por revisión. Se permite desde `BORRADOR` o `CAMBIOS_SIN_PUBLICAR`, y si solo cambiaron las reglas de uno ya publicado |
-| POST | `/subgrafos/{id}/rechazar` | **Supervisor que no sea el autor:** lo devuelve con `{"comentario"}` (obligatorio) |
+| GET | `/revisiones` | **Curador:** subgrafos en revisión de otros autores |
+| POST | `/subgrafos/{id}/aprobar` | **Curador que no sea el autor:** publica el subgrafo **y su base de reglas** |
+| POST | `/subgrafos/{id}/publicar` | **Curador autor:** publica directamente el subgrafo **y su base de reglas**, sin pasar por revisión. Se permite desde `BORRADOR` o `CAMBIOS_SIN_PUBLICAR`, y si solo cambiaron las reglas de uno ya publicado |
+| POST | `/subgrafos/{id}/rechazar` | **Curador que no sea el autor:** lo devuelve con `{"comentario"}` (obligatorio) |
 | POST | `/subgrafos/{id}/descartar` | Descartar los cambios sin publicar y volver a la última publicación |
-| POST | `/subgrafos/{id}/despublicar` | **Supervisor.** Despublicar: quita el subgrafo y su base de reglas; los borradores (lienzo y reglas) vuelven a `BORRADOR` con su documento intacto (422 si no está publicado o si el contenido restante no es válido). Si era el último subgrafo de su categoría, la categoría deja de mostrarse; si no queda ninguno, la consulta queda no disponible |
+| POST | `/subgrafos/{id}/despublicar` | **Curador.** Despublicar: quita el subgrafo y su base de reglas; los borradores (lienzo y reglas) vuelven a `BORRADOR` con su documento intacto (422 si no está publicado o si el contenido restante no es válido). Si era el último subgrafo de su categoría, la categoría deja de mostrarse; si no queda ninguno, la consulta queda no disponible |
 
 Reglas (`/api/autoria/bases`):
 
@@ -116,11 +116,11 @@ Reglas (`/api/autoria/bases`):
 | GET | `/bases/{id}/avisos` | Avisos de la base |
 | POST | `/bases/{id}/descartar` | Descartar los cambios sin publicar |
 
-`POST /subgrafos/{id}/publicar` es exclusivo del supervisor autor: publica
+`POST /subgrafos/{id}/publicar` es exclusivo del curador autor: publica
 directamente el subgrafo y su base de reglas, sin revisión. La base de reglas no
 tiene un `POST /bases/{id}/publicar` propio: se publica con el subgrafo. El
 resto de los médicos publica al aprobar su revisión; si cambian solo las reglas
-de un subgrafo publicado, el supervisor puede republicarlo directamente y los
+de un subgrafo publicado, el curador puede republicarlo directamente y los
 demás lo envían a revisión.
 
 La especificación completa está en `docs/api/openapi.yaml`.
@@ -263,10 +263,10 @@ La tarea corre sola a las 3:30. Para probarla sin esperar, cambia temporalmente 
 ### Imprescindibles
 - [x] **Reglas clínicas en los subgrafos.** Hecho por Simón: editor de reglas en FND plano, versionadas junto al grafo y publicadas con el subgrafo.
 - [x] **Módulo de seguridad** (back en la rama `seguridad`, front en `seguridad-front`; sin merge todavía):
-  - login con JWT y roles `PADRE`, `MEDICO` y `MEDICO_SUPERVISOR`; toda la API pide token y CORS solo acepta los orígenes del front;
+  - login con JWT y roles `PADRE`, `MEDICO` y `MEDICO_CURADOR`; toda la API pide token y CORS solo acepta los orígenes del front;
   - el autor y la institución salen de la cuenta, y «Mis subgrafos» filtra por autor;
   - el recorrido queda ligado al padre que lo inició;
-  - la app incluye las pantallas de revisión y de cuentas del supervisor.
+  - la app incluye las pantallas de revisión y de cuentas del curador.
 - [ ] **Integrar las ramas.**
   - En el back, revisar y hacer merge de `autoria` → `navegacion` → `develop`.
   - En el front, hacer merge de `autoria` hacia `develop`.
@@ -277,7 +277,7 @@ La tarea corre sola a las 3:30. Para probarla sin esperar, cambia temporalmente 
 - [ ] **Retiro urgente** (opcional, más adelante): cortar también los recorridos en curso por un subgrafo retirado por un error clínico grave. Hoy quien ya iba por él sigue viéndolo hasta que termine.
 - [ ] **Cambiar la categoría** después de crear. Hoy se muestra pero no se edita; habría que mover la opción entre preguntas puente al republicar.
 - [ ] **Vista previa como cuidadora** antes de publicar: recorrer el subgrafo con el mismo motor sin publicarlo.
-- [x] **Revisión clínica** antes de publicar (rama `seguridad`): el médico envía a revisión y un supervisor que no sea el autor aprueba (y eso publica) o rechaza con un comentario. El supervisor que es autor publica directamente sus propios grafos con `POST /subgrafos/{id}/publicar`.
+- [x] **Revisión clínica** antes de publicar (rama `seguridad`): el médico envía a revisión y un curador que no sea el autor aprueba (y eso publica) o rechaza con un comentario. El curador que es autor publica directamente sus propios grafos con `POST /subgrafos/{id}/publicar`.
 - [x] **Limpieza de versiones del contenido e imágenes sin uso.** Una tarea diaria (3:30; `signbb.limpieza.cron`, se apaga con `signbb.limpieza.activa=false`) sin endpoint. Versiones: conserva las 20 más recientes (la vigente siempre) y las reemplazadas hace menos de 25 h; borra el resto de la base, de Redis y de la memoria. Imágenes: borra de Silo las que no están en ningún lienzo, copia publicada, grafo ni versión conservada, y nunca las subidas hace menos de 24 h ni archivos con otro nombre. Ante la duda no borra. Código en `mantenimiento/`.
 - [ ] **Historial de versiones y auditoría:** quién cambió qué y cuándo, y volver a una versión publicada anterior.
 - [ ] **Administrar categorías desde la interfaz.** Hoy se agregan editando `grafo_raiz.json`, que existe en cuatro copias que deben quedar idénticas (autoría, siembra, seed de demo y documentación), y requiere volver a sembrar la base.

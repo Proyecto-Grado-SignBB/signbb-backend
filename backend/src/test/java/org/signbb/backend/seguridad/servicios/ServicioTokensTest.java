@@ -56,12 +56,12 @@ class ServicioTokensTest {
         Duration padre = Duration.between(ahora, tokens.emitir(usuario(Rol.PADRE), false).expiraEn());
         Duration padreSeguro = Duration.between(ahora, tokens.emitir(usuario(Rol.PADRE), true).expiraEn());
         Duration medicoSeguro = Duration.between(ahora, tokens.emitir(usuario(Rol.MEDICO), true).expiraEn());
-        Duration supervisor = Duration.between(ahora, tokens.emitir(usuario(Rol.MEDICO_SUPERVISOR), false).expiraEn());
+        Duration curador = Duration.between(ahora, tokens.emitir(usuario(Rol.MEDICO_CURADOR), false).expiraEn());
 
         assertNear(Duration.ofHours(24), padre);
         assertNear(Duration.ofDays(30), padreSeguro);
         assertNear(Duration.ofHours(8), medicoSeguro);
-        assertNear(Duration.ofHours(8), supervisor);
+        assertNear(Duration.ofHours(8), curador);
     }
 
     @Test

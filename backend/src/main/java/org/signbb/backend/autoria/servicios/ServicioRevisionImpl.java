@@ -71,20 +71,20 @@ public class ServicioRevisionImpl implements ServicioRevision {
 
     @Override
     @Transactional(readOnly = true)
-    public List<ResumenSubgrafoDTO> pendientes(UsuarioActual supervisor) {
+    public List<ResumenSubgrafoDTO> pendientes(UsuarioActual curador) {
         return borradores.findByEstado(EstadoBorrador.EN_REVISION, Sort.by("enviadoRevisionEn")).stream()
-                .filter(b -> !PoliticaAccesoBorradores.esAutor(b.getAutorId(), supervisor))
+                .filter(b -> !PoliticaAccesoBorradores.esAutor(b.getAutorId(), curador))
                 .map(ResumenSubgrafoDTO::desde)
                 .toList();
     }
 
     @Override
     @Transactional
-    public SubgrafoDTO aprobar(Long id, UsuarioActual supervisor) {
+    public SubgrafoDTO aprobar(Long id, UsuarioActual curador) {
         BorradorSubgrafoEntity b = enRevision(id);
-        exigirOtroRevisor(b, supervisor);
+        exigirOtroRevisor(b, curador);
         autoria.publicar(id);
-        b.setRevisorId(supervisor.id());
+        b.setRevisorId(curador.id());
         b.setRevisadoEn(Instant.now());
         b.setComentarioRevision(null);
         borradores.save(b);
@@ -93,15 +93,15 @@ public class ServicioRevisionImpl implements ServicioRevision {
 
     @Override
     @Transactional
-    public SubgrafoDTO rechazar(Long id, String comentario, UsuarioActual supervisor) {
+    public SubgrafoDTO rechazar(Long id, String comentario, UsuarioActual curador) {
         String texto = comentario == null || comentario.isBlank() ? null : comentario.strip();
         if (texto == null) {
             throw new EdicionInvalidaException("Escribe un comentario para que el autor sepa qué corregir.");
         }
         BorradorSubgrafoEntity b = enRevision(id);
-        exigirOtroRevisor(b, supervisor);
+        exigirOtroRevisor(b, curador);
         b.setEstado(estadoFueraDeRevision(b));
-        b.setRevisorId(supervisor.id());
+        b.setRevisorId(curador.id());
         b.setRevisadoEn(Instant.now());
         b.setComentarioRevision(texto);
         borradores.save(b);
@@ -113,9 +113,9 @@ public class ServicioRevisionImpl implements ServicioRevision {
         return b.getPublicadoEn() == null ? EstadoBorrador.BORRADOR : EstadoBorrador.CAMBIOS_SIN_PUBLICAR;
     }
 
-    private static void exigirOtroRevisor(BorradorSubgrafoEntity b, UsuarioActual supervisor) {
-        if (PoliticaAccesoBorradores.esAutor(b.getAutorId(), supervisor)) {
-            throw new AccesoDenegadoException("No puedes revisar un subgrafo tuyo: lo revisa otro supervisor.");
+    private static void exigirOtroRevisor(BorradorSubgrafoEntity b, UsuarioActual curador) {
+        if (PoliticaAccesoBorradores.esAutor(b.getAutorId(), curador)) {
+            throw new AccesoDenegadoException("No puedes revisar un subgrafo tuyo: lo revisa otro curador.");
         }
     }
 

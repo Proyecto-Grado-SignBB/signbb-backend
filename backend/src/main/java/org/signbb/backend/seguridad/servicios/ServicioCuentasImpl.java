@@ -134,7 +134,7 @@ public class ServicioCuentasImpl implements ServicioCuentas {
     public UsuarioDTO crearClinico(NuevoUsuarioRequest request) {
         if (request.rol() == null || !request.rol().esClinico()) {
             throw new CuentaInvalidaException(
-                    "El rol debe ser MEDICO o MEDICO_SUPERVISOR. Los padres se registran solos.");
+                    "El rol debe ser MEDICO o MEDICO_CURADOR. Los padres se registran solos.");
         }
         UsuarioEntity u = nueva(request.nombre(), request.correo(), request.contrasena(), request.rol(),
                 vacioANull(request.institucion()));
@@ -144,7 +144,7 @@ public class ServicioCuentasImpl implements ServicioCuentas {
     @Override
     @Transactional(readOnly = true)
     public List<UsuarioDTO> listarClinicos() {
-        return usuarios.findByRolInOrderByNombreAsc(List.of(Rol.MEDICO, Rol.MEDICO_SUPERVISOR)).stream()
+        return usuarios.findByRolInOrderByNombreAsc(List.of(Rol.MEDICO, Rol.MEDICO_CURADOR)).stream()
                 .map(UsuarioDTO::desde).toList();
     }
 

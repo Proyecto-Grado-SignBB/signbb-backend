@@ -47,7 +47,7 @@ class ControladorRevisionTest {
         servicio = mock(ServicioRevision.class);
         guardia = mock(GuardiaAutoria.class);
         mvc = MockMvcBuilders.standaloneSetup(new ControladorRevision(servicio, guardia))
-                .setCustomArgumentResolvers(UsuariosPrueba.resolvedor(UsuariosPrueba.SUPERVISOR))
+                .setCustomArgumentResolvers(UsuariosPrueba.resolvedor(UsuariosPrueba.CURADOR))
                 .setControllerAdvice(new ManejadorErroresAutoria(), new ManejadorErroresSeguridad(),
                         new ManejadorExcepciones())
                 .build();
@@ -79,8 +79,8 @@ class ControladorRevisionTest {
     }
 
     @Test
-    void aprobarPasaElSupervisorYDevuelveElPublicado() throws Exception {
-        when(servicio.aprobar(1L, UsuariosPrueba.SUPERVISOR)).thenReturn(en(EstadoBorrador.PUBLICADO, null));
+    void aprobarPasaElCuradorYDevuelveElPublicado() throws Exception {
+        when(servicio.aprobar(1L, UsuariosPrueba.CURADOR)).thenReturn(en(EstadoBorrador.PUBLICADO, null));
 
         MockHttpServletResponse r = ejecutar(post("/api/autoria/subgrafos/1/aprobar"));
 
@@ -90,7 +90,7 @@ class ControladorRevisionTest {
 
     @Test
     void rechazarPasaElComentario() throws Exception {
-        when(servicio.rechazar(1L, "Falta la conclusión de fiebre baja", UsuariosPrueba.SUPERVISOR))
+        when(servicio.rechazar(1L, "Falta la conclusión de fiebre baja", UsuariosPrueba.CURADOR))
                 .thenReturn(en(EstadoBorrador.BORRADOR, "Falta la conclusión de fiebre baja"));
 
         MockHttpServletResponse r = ejecutar(post("/api/autoria/subgrafos/1/rechazar")

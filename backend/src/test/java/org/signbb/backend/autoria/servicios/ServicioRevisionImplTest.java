@@ -10,7 +10,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.signbb.backend.seguridad.UsuariosPrueba.MEDICO_A;
-import static org.signbb.backend.seguridad.UsuariosPrueba.SUPERVISOR;
+import static org.signbb.backend.seguridad.UsuariosPrueba.CURADOR;
 
 import java.time.Instant;
 import java.util.List;
@@ -37,9 +37,9 @@ import org.springframework.data.domain.Sort;
  */
 class ServicioRevisionImplTest {
 
-    /** Otro supervisor que sí es autor del borrador. */
-    private static final UsuarioActual SUPERVISOR_AUTOR =
-            new UsuarioActual(MEDICO_A.id(), "Dra. A", "a@signbb.local", Rol.MEDICO_SUPERVISOR, null);
+    /** Otro curador que sí es autor del borrador. */
+    private static final UsuarioActual CURADOR_AUTOR =
+            new UsuarioActual(MEDICO_A.id(), "Dra. A", "a@signbb.local", Rol.MEDICO_CURADOR, null);
 
     private RepositorioBorradorSubgrafo borradores;
     private RepositorioBorradorBaseRegla bases;
@@ -107,10 +107,10 @@ class ServicioRevisionImplTest {
     void aprobarPublicaYGuardaElRevisor() {
         b.setEstado(EstadoBorrador.EN_REVISION);
 
-        servicio.aprobar(1L, SUPERVISOR);
+        servicio.aprobar(1L, CURADOR);
 
         verify(autoria).publicar(1L);
-        assertEquals(SUPERVISOR.id(), b.getRevisorId());
+        assertEquals(CURADOR.id(), b.getRevisorId());
         assertNotNull(b.getRevisadoEn());
         assertNull(b.getComentarioRevision());
     }
@@ -119,7 +119,7 @@ class ServicioRevisionImplTest {
     void nadieApruebaLoSuyo() {
         b.setEstado(EstadoBorrador.EN_REVISION);
 
-        assertThrows(AccesoDenegadoException.class, () -> servicio.aprobar(1L, SUPERVISOR_AUTOR));
+        assertThrows(AccesoDenegadoException.class, () -> servicio.aprobar(1L, CURADOR_AUTOR));
         verify(autoria, never()).publicar(any());
     }
 
@@ -127,8 +127,8 @@ class ServicioRevisionImplTest {
     void rechazarSinComentarioEs422YNoCambiaElEstado() {
         b.setEstado(EstadoBorrador.EN_REVISION);
 
-        assertThrows(EdicionInvalidaException.class, () -> servicio.rechazar(1L, "  ", SUPERVISOR));
-        assertThrows(EdicionInvalidaException.class, () -> servicio.rechazar(1L, null, SUPERVISOR));
+        assertThrows(EdicionInvalidaException.class, () -> servicio.rechazar(1L, "  ", CURADOR));
+        assertThrows(EdicionInvalidaException.class, () -> servicio.rechazar(1L, null, CURADOR));
         assertEquals(EstadoBorrador.EN_REVISION, b.getEstado());
     }
 
@@ -136,11 +136,11 @@ class ServicioRevisionImplTest {
     void rechazarDevuelveElBorradorConElComentario() {
         b.setEstado(EstadoBorrador.EN_REVISION);
 
-        servicio.rechazar(1L, "  Falta la conclusión de fiebre baja ", SUPERVISOR);
+        servicio.rechazar(1L, "  Falta la conclusión de fiebre baja ", CURADOR);
 
         assertEquals(EstadoBorrador.BORRADOR, b.getEstado());
         assertEquals("Falta la conclusión de fiebre baja", b.getComentarioRevision());
-        assertEquals(SUPERVISOR.id(), b.getRevisorId());
+        assertEquals(CURADOR.id(), b.getRevisorId());
         verify(autoria, never()).publicar(any());
     }
 
@@ -148,7 +148,7 @@ class ServicioRevisionImplTest {
     void nadieRechazaLoSuyo() {
         b.setEstado(EstadoBorrador.EN_REVISION);
 
-        assertThrows(AccesoDenegadoException.class, () -> servicio.rechazar(1L, "no", SUPERVISOR_AUTOR));
+        assertThrows(AccesoDenegadoException.class, () -> servicio.rechazar(1L, "no", CURADOR_AUTOR));
     }
 
     @Test
@@ -158,7 +158,7 @@ class ServicioRevisionImplTest {
         deOtro.setAutorId(99L);
         when(borradores.findByEstado(any(), any(Sort.class))).thenReturn(List.of(b, deOtro));
 
-        List<ResumenSubgrafoDTO> pendientes = servicio.pendientes(SUPERVISOR_AUTOR);
+        List<ResumenSubgrafoDTO> pendientes = servicio.pendientes(CURADOR_AUTOR);
 
         assertEquals(List.of(2L), pendientes.stream().map(ResumenSubgrafoDTO::id).toList());
     }

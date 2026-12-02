@@ -22,7 +22,7 @@ public record ResumenSubgrafoDTO(
         @Schema(description = "Fecha de la última edición") Instant actualizadoEn,
         @Schema(description = "Fecha de la última publicación, o nulo") Instant publicadoEn,
         @Schema(description = "Id de la cuenta del autor, o nulo") Long autorId,
-        @Schema(description = "Comentario del supervisor si rechazó la última revisión, o nulo")
+        @Schema(description = "Comentario del curador si rechazó la última revisión, o nulo")
         String comentarioRevision,
         @Schema(description = "Cuándo se envió a revisión por última vez, o nulo") Instant enviadoRevisionEn) {
 

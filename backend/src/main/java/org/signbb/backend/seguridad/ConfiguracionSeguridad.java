@@ -45,8 +45,8 @@ import jakarta.servlet.http.HttpServletResponse;
  * <li>{@code /api/recorridos/**}, {@code /api/consulta/**} y
  * {@code PUT /api/auth/yo/pediatra}: PADRE.</li>
  * <li>{@code /api/usuarios/**}, {@code /api/autoria/revisiones} y aprobar,
- * rechazar, publicar directamente o despublicar un subgrafo: MEDICO_SUPERVISOR.</li>
- * <li>El resto de {@code /api/autoria/**}: MEDICO o MEDICO_SUPERVISOR.</li>
+ * rechazar, publicar directamente o despublicar un subgrafo: MEDICO_CURADOR.</li>
+ * <li>El resto de {@code /api/autoria/**}: MEDICO o MEDICO_CURADOR.</li>
  * <li>Cualquier otra ruta: con sesión.</li>
  * </ul>
  *
@@ -68,7 +68,7 @@ public class ConfiguracionSeguridad {
     /** Largo mínimo del secreto para HS256 (256 bits). */
     static final int MINIMO_SECRETO = 32;
 
-    private static final String SUPERVISOR = Rol.MEDICO_SUPERVISOR.name();
+    private static final String CURADOR = Rol.MEDICO_CURADOR.name();
 
     /** Cadena de filtros con las reglas de acceso. */
     @Bean
@@ -98,12 +98,12 @@ public class ConfiguracionSeguridad {
                                 "/api/consulta", "/api/consulta/**").hasRole(Rol.PADRE.name())
                         .requestMatchers(HttpMethod.PUT, "/api/auth/yo/pediatra").hasRole(Rol.PADRE.name())
                         .requestMatchers("/api/usuarios", "/api/usuarios/**",
-                                "/api/autoria/revisiones", "/api/autoria/revisiones/**").hasRole(SUPERVISOR)
+                                "/api/autoria/revisiones", "/api/autoria/revisiones/**").hasRole(CURADOR)
                         .requestMatchers(HttpMethod.POST, "/api/autoria/subgrafos/*/aprobar",
                                 "/api/autoria/subgrafos/*/rechazar",
                                 "/api/autoria/subgrafos/*/despublicar",
-                                "/api/autoria/subgrafos/*/publicar").hasRole(SUPERVISOR)
-                        .requestMatchers("/api/autoria/**").hasAnyRole(Rol.MEDICO.name(), SUPERVISOR)
+                                "/api/autoria/subgrafos/*/publicar").hasRole(CURADOR)
+                        .requestMatchers("/api/autoria/**").hasAnyRole(Rol.MEDICO.name(), CURADOR)
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(o -> o
                         .jwt(j -> j.jwtAuthenticationConverter(convertidor))

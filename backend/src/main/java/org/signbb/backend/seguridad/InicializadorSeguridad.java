@@ -15,10 +15,10 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 /**
- * Siembra el supervisor inicial al arrancar: si no existe ningún
- * MEDICO_SUPERVISOR, crea uno con {@code signbb.seguridad.supervisor-inicial.*}
- * (variables {@code SIGNBB_SUPERVISOR_CORREO} y
- * {@code SIGNBB_SUPERVISOR_CONTRASENA}). Ese supervisor crea los médicos por
+ * Siembra el curador inicial al arrancar: si no existe ningún
+ * MEDICO_CURADOR, crea uno con {@code signbb.seguridad.curador-inicial.*}
+ * (variables {@code SIGNBB_CURADOR_CORREO} y
+ * {@code SIGNBB_CURADOR_CONTRASENA}). Ese curador crea los médicos por
  * {@code POST /api/usuarios}. Si ya hay uno, no hace nada.
  */
 @Component
@@ -33,11 +33,11 @@ public class InicializadorSeguridad implements CommandLineRunner {
     private final String correo;
     private final String contrasena;
 
-    /** Inyecta el repositorio, el codificador y los datos del supervisor inicial. */
+    /** Inyecta el repositorio, el codificador y los datos del curador inicial. */
     public InicializadorSeguridad(RepositorioUsuario usuarios, PasswordEncoder codificador,
-            @Value("${signbb.seguridad.supervisor-inicial.nombre:Supervisor SignBB}") String nombre,
-            @Value("${signbb.seguridad.supervisor-inicial.correo}") String correo,
-            @Value("${signbb.seguridad.supervisor-inicial.contrasena}") String contrasena) {
+            @Value("${signbb.seguridad.curador-inicial.nombre:Curador SignBB}") String nombre,
+            @Value("${signbb.seguridad.curador-inicial.correo}") String correo,
+            @Value("${signbb.seguridad.curador-inicial.contrasena}") String contrasena) {
         this.usuarios = usuarios;
         this.codificador = codificador;
         this.nombre = nombre;
@@ -47,18 +47,18 @@ public class InicializadorSeguridad implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        if (usuarios.existsByRol(Rol.MEDICO_SUPERVISOR)) {
+        if (usuarios.existsByRol(Rol.MEDICO_CURADOR)) {
             return;
         }
         UsuarioEntity u = new UsuarioEntity();
         u.setNombre(nombre);
         u.setCorreo(correo);
         u.setHashContrasena(codificador.encode(contrasena));
-        u.setRol(Rol.MEDICO_SUPERVISOR);
+        u.setRol(Rol.MEDICO_CURADOR);
         u.setActivo(true);
         u.setCreadoEn(Instant.now());
         usuarios.save(u);
-        log.warn("Se creó el supervisor inicial {}. Cambia su contraseña (SIGNBB_SUPERVISOR_CONTRASENA) "
+        log.warn("Se creó el curador inicial {}. Cambia su contraseña (SIGNBB_CURADOR_CONTRASENA) "
                 + "fuera de desarrollo.", correo);
     }
 }

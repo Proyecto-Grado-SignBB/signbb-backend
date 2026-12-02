@@ -95,7 +95,7 @@ nombre se usan en dos servicios a la vez, para que no queden distintas.
 | `SIGNBB_MEDIA_SECRET_KEY` | silo, backend | `ejemplo123` |
 | `SIGNBB_ENTORNO` | backend | `desarrollo` |
 | `SIGNBB_JWT_SECRETO` | backend | valor fijo de desarrollo |
-| `SIGNBB_SUPERVISOR_CONTRASENA` | backend | `Supervisor123` |
+| `SIGNBB_CURADOR_CONTRASENA` | backend | `Curador123` |
 | `SIGNBB_DOCS_ACTIVAS` | backend | `true` |
 | `SIGNBB_SIEMBRA_ACTIVA` | backend | `true` |
 | `SIGNBB_SEED_DEMO_ACTIVA` | backend | `false` |

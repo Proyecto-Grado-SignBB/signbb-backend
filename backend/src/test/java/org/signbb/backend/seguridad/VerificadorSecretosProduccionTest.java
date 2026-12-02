@@ -17,9 +17,9 @@ class VerificadorSecretosProduccionTest {
     private static final String JWT_PROPIO = "un-secreto-propio-de-mas-de-treinta-y-dos-bytes";
     private static final String CLAVE_PROPIA = "clave-propia-1";
 
-    private static VerificadorSecretosProduccion verificador(String entorno, String jwt, String supervisor,
+    private static VerificadorSecretosProduccion verificador(String entorno, String jwt, String curador,
             String acceso, String secreto, boolean docsActivas) {
-        return new VerificadorSecretosProduccion(entorno, jwt, supervisor, acceso, secreto, docsActivas, false);
+        return new VerificadorSecretosProduccion(entorno, jwt, curador, acceso, secreto, docsActivas, false);
     }
 
     @Test
@@ -57,24 +57,24 @@ class VerificadorSecretosProduccionTest {
 
         assertTrue(ex.getMessage().contains("SIGNBB_JWT_SECRETO"));
         assertFalse(ex.getMessage().contains(VerificadorSecretosProduccion.JWT_DESARROLLO));
-        assertFalse(ex.getMessage().contains("SIGNBB_SUPERVISOR_CONTRASENA"));
+        assertFalse(ex.getMessage().contains("SIGNBB_CURADOR_CONTRASENA"));
     }
 
     @Test
     void enProduccionNombraTodasLasVariablesConValorDeEjemplo() {
         IllegalStateException ex = assertThrows(IllegalStateException.class,
                 () -> verificador("produccion", VerificadorSecretosProduccion.JWT_DESARROLLO,
-                        VerificadorSecretosProduccion.CONTRASENA_SUPERVISOR_DESARROLLO,
+                        VerificadorSecretosProduccion.CONTRASENA_CURADOR_DESARROLLO,
                         VerificadorSecretosProduccion.MEDIA_ACCESO_DESARROLLO,
                         VerificadorSecretosProduccion.MEDIA_SECRETO_DESARROLLO, true));
 
         String mensaje = ex.getMessage();
         assertTrue(mensaje.contains("SIGNBB_JWT_SECRETO"));
-        assertTrue(mensaje.contains("SIGNBB_SUPERVISOR_CONTRASENA"));
+        assertTrue(mensaje.contains("SIGNBB_CURADOR_CONTRASENA"));
         assertTrue(mensaje.contains("SIGNBB_MEDIA_ACCESS_KEY"));
         assertTrue(mensaje.contains("SIGNBB_MEDIA_SECRET_KEY"));
         assertTrue(mensaje.contains("SIGNBB_DOCS_ACTIVAS"));
-        assertFalse(mensaje.contains(VerificadorSecretosProduccion.CONTRASENA_SUPERVISOR_DESARROLLO));
+        assertFalse(mensaje.contains(VerificadorSecretosProduccion.CONTRASENA_CURADOR_DESARROLLO));
         assertFalse(mensaje.contains(VerificadorSecretosProduccion.MEDIA_SECRETO_DESARROLLO));
     }
 

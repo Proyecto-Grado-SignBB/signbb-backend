@@ -5,7 +5,7 @@
 Pruebas del paquete `org.signbb.backend.seguridad`: cuentas, roles, login con
 JWT y la cadena de filtros que decide qué puede hacer cada rol. Los roles son
 `PADRE` (se registra solo y hace recorridos), `MEDICO` (arma grafos y reglas) y
-`MEDICO_SUPERVISOR` (además revisa lo de otros médicos y administra cuentas).
+`MEDICO_CURADOR` (además revisa lo de otros médicos y administra cuentas).
 
 Las unitarias son JUnit 5 y Mockito, sin Spring, base de datos ni Redis. La de
 integración (`ReglasAccesoIntegracionTest`) levanta la aplicación completa con
@@ -15,11 +15,11 @@ PostgreSQL y Redis, como el CI.
 
 | Paquete | Clase | Tests | Qué cubre |
 |---|---|---:|---|
-| `servicios` | `ServicioCuentasImplTest` | 15 | registro de padres, login, alta de médicos por el supervisor y activar o desactivar cuentas; el padre guarda, cambia o borra el teléfono de su pediatra y uno mal escrito da 422 |
+| `servicios` | `ServicioCuentasImplTest` | 15 | registro de padres, login, alta de médicos por el curador y activar o desactivar cuentas; el padre guarda, cambia o borra el teléfono de su pediatra y uno mal escrito da 422 |
 | `servicios` | `LimitadorIntentosTest` | 5 | límite por correo persistido en PostgreSQL: 5 fallos/15 min en ingreso, bloqueo vigente y vencido, clave hasheada |
 | `servicios` | `ServicioTokensTest` | 5 | el JWT lleva `sub`, `rol` y `nombre`; uno vencido o firmado con otra clave se rechaza; un secreto corto no arranca |
 | `servicios` | `ConvertidorJwtUsuarioTest` | 2 | el token se traduce a `UsuarioActual` y una cuenta con sesiones cerradas da 401 |
-| (raíz) | `InicializadorSeguridadTest` | 2 | el supervisor inicial se siembra una sola vez |
+| (raíz) | `InicializadorSeguridadTest` | 2 | el curador inicial se siembra una sola vez |
 | (raíz) | `VerificadorSecretosProduccionTest` | 6 | en producción no se aceptan los valores de ejemplo, la documentación de la API activa ni el registro de SQL encendido; un entorno mal escrito impide arrancar |
 | (raíz) | `ReglasAccesoIntegracionTest` | 14 | la cadena de filtros real: rutas públicas, `/actuator/health` abierto y el resto de Actuator sin exponer, 401 sin token, 403 por rol y dueño del recorrido, `GET /api/consulta/disponibilidad` solo para padres; solo un padre guarda el teléfono del pediatra; un recorrido reiniciado o sin sesión da 410; el cuarto registro con el mismo correo da 429 |
 
@@ -30,11 +30,11 @@ recorrido, en \ref pruebas_observaciones.
 
 ## Ayudas de prueba
 
-- `UsuariosPrueba`: usuarios fijos (`MEDICO_A`, `MEDICO_B`, `SUPERVISOR`) y un
+- `UsuariosPrueba`: usuarios fijos (`MEDICO_A`, `MEDICO_B`, `CURADOR`) y un
   resolvedor de `UsuarioActual` para los `standaloneSetup` de MockMvc, sin
   Spring Security.
 - `ApiPrueba`: MockMvc con la cadena de seguridad real; ingresa, registra
-  padres, crea cuentas clínicas con el supervisor sembrado y borra al final las
+  padres, crea cuentas clínicas con el curador sembrado y borra al final las
   cuentas que creó.
 - `ReglasAccesoIntegracionTest` inserta el subgrafo de respiración del fixture
   si no hay contenido navegable y lo elimina al terminar: la siembra ya no
@@ -52,22 +52,22 @@ recorrido, en \ref pruebas_observaciones.
 - **Límite de intentos.** Los contadores viven en PostgreSQL, no en Redis. El
   ingreso se bloquea tras 5 fallos seguidos durante 15 minutos. Un ingreso
   correcto borra el contador de ingreso.
-- **Cuentas clínicas.** El supervisor crea médicos con su institución. Crear un
+- **Cuentas clínicas.** El curador crea médicos con su institución. Crear un
   `PADRE` (o sin rol) por esa vía da 422: los padres solo se registran solos.
-  Un supervisor no puede desactivarse a sí mismo.
+  Un curador no puede desactivarse a sí mismo.
 
 ### Tokens (`ServicioTokensTest`)
 El token se firma con HS256 y el resource server lo valida: se rechaza si
 venció o si se firmó con otra clave. Un secreto de menos de 32 bytes impide
 arrancar, para que nadie despliegue con una clave débil por descuido.
 
-### Supervisor inicial (`InicializadorSeguridadTest`)
-Si no hay ningún `MEDICO_SUPERVISOR`, se crea uno con la contraseña cifrada.
+### Curador inicial (`InicializadorSeguridadTest`)
+Si no hay ningún `MEDICO_CURADOR`, se crea uno con la contraseña cifrada.
 Si ya hay alguno, no hace nada, así que reiniciar el back no duplica cuentas.
 
 ### Secretos de producción (`VerificadorSecretosProduccionTest`)
 Con `SIGNBB_ENTORNO=produccion`, la app no arranca si el secreto JWT, la
-contraseña del supervisor inicial o las claves de Silo valen lo mismo que en
+contraseña del curador inicial o las claves de Silo valen lo mismo que en
 desarrollo, o si Swagger y `/v3/api-docs` siguen activos
 (`SIGNBB_DOCS_ACTIVAS` distinto de `false`), o si el registro de SQL está
 encendido (`SIGNBB_SHOW_SQL=true`), y el mensaje nombra las variables

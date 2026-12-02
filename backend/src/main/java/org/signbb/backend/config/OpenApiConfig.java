@@ -51,7 +51,7 @@ public class OpenApiConfig {
                         .version("0.0.1")
                         .description("API REST del sistema de apoyo al triaje clínico SignBB: "
                                 + "consulta guiada del padre o acudiente (recorridos), autoría de "
-                                + "subgrafos clínicos y reglas, revisión del supervisor y cuentas. "
+                                + "subgrafos clínicos y reglas, revisión del curador y cuentas. "
                                 + "Ingresa en POST /api/auth/login y usa el token en «Authorize»."))
                 .components(new Components().addSecuritySchemes(ESQUEMA, new SecurityScheme()
                         .type(SecurityScheme.Type.HTTP)

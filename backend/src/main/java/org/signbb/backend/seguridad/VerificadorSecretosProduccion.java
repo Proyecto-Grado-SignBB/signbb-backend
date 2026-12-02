@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
  *
  * <p>El entorno se indica con {@code SIGNBB_ENTORNO} ({@code signbb.entorno}):
  * {@code desarrollo} (por defecto) o {@code produccion}. En producción, si el
- * secreto del JWT, la contraseña del supervisor inicial o las claves de Silo
+ * secreto del JWT, la contraseña del curador inicial o las claves de Silo
  * siguen valiendo lo mismo que en desarrollo, o si Swagger y {@code /v3/api-docs}
  * siguen activos ({@code SIGNBB_DOCS_ACTIVAS} distinto de {@code false}), la
  * aplicación no arranca y el mensaje dice qué variables corregir (nunca muestra
@@ -25,7 +25,7 @@ import org.springframework.stereotype.Component;
  * escritura no deje la revisión apagada sin avisar.</p>
  *
  * <p>La revisión ocurre al construir este componente, antes de que se siembre
- * el supervisor inicial o se atienda alguna petición.</p>
+ * el curador inicial o se atienda alguna petición.</p>
  *
  * <p>MODIFICADO (1.6): también revisa {@code spring.jpa.show-sql}.</p>
  */
@@ -41,8 +41,8 @@ public class VerificadorSecretosProduccion {
     /** Secreto JWT de ejemplo de {@code application.properties}. */
     public static final String JWT_DESARROLLO = "signbb-desarrollo-secreto-cambiar-en-produccion-2026";
 
-    /** Contraseña de ejemplo del supervisor inicial. */
-    public static final String CONTRASENA_SUPERVISOR_DESARROLLO = "Supervisor123";
+    /** Contraseña de ejemplo del curador inicial. */
+    public static final String CONTRASENA_CURADOR_DESARROLLO = "Curador123";
 
     /** Usuario de ejemplo de Silo. */
     public static final String MEDIA_ACCESO_DESARROLLO = "silo-admin";
@@ -62,7 +62,7 @@ public class VerificadorSecretosProduccion {
     public VerificadorSecretosProduccion(
             @Value("${signbb.entorno:" + ENTORNO_DESARROLLO + "}") String entorno,
             @Value("${signbb.seguridad.jwt.secreto}") String jwtSecreto,
-            @Value("${signbb.seguridad.supervisor-inicial.contrasena}") String contrasenaSupervisor,
+            @Value("${signbb.seguridad.curador-inicial.contrasena}") String contrasenaCurador,
             @Value("${signbb.media.access-key:" + MEDIA_ACCESO_DESARROLLO + "}") String mediaAcceso,
             @Value("${signbb.media.secret-key:" + MEDIA_SECRETO_DESARROLLO + "}") String mediaSecreto,
             @Value("${signbb.docs.activas:true}") boolean docsActivas,
@@ -80,8 +80,8 @@ public class VerificadorSecretosProduccion {
         if (JWT_DESARROLLO.equals(jwtSecreto)) {
             pendientes.add("SIGNBB_JWT_SECRETO");
         }
-        if (CONTRASENA_SUPERVISOR_DESARROLLO.equals(contrasenaSupervisor)) {
-            pendientes.add("SIGNBB_SUPERVISOR_CONTRASENA");
+        if (CONTRASENA_CURADOR_DESARROLLO.equals(contrasenaCurador)) {
+            pendientes.add("SIGNBB_CURADOR_CONTRASENA");
         }
         if (MEDIA_ACCESO_DESARROLLO.equals(mediaAcceso)) {
             pendientes.add("SIGNBB_MEDIA_ACCESS_KEY");

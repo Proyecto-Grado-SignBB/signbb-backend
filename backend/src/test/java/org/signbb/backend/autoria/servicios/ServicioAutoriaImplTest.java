@@ -155,12 +155,12 @@ class ServicioAutoriaImplTest {
     }
 
     @Test
-    void unMedicoListaSoloLoSuyoYElSupervisorTodo() {
+    void unMedicoListaSoloLoSuyoYElCuradorTodo() {
         servicio.listar(MEDICO_A);
         verify(borradores).findByAutorId(eq(10L), any(Sort.class));
         verify(borradores, never()).findAll(any(Sort.class));
 
-        servicio.listar(UsuariosPrueba.SUPERVISOR);
+        servicio.listar(UsuariosPrueba.CURADOR);
         verify(borradores).findAll(any(Sort.class));
     }
 

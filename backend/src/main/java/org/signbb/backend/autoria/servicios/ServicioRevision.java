@@ -8,7 +8,7 @@ import org.signbb.backend.seguridad.modelo.UsuarioActual;
 
 /**
  * Revisión de un subgrafo antes de publicarlo. El autor lo envía; un
- * supervisor que no sea el autor lo aprueba, y así se publica, o lo rechaza
+ * curador que no sea el autor lo aprueba, y así se publica, o lo rechaza
  * con un comentario. Mientras está en revisión nadie lo edita.
  */
 public interface ServicioRevision {
@@ -30,22 +30,22 @@ public interface ServicioRevision {
     SubgrafoDTO retirar(Long id);
 
     /** Subgrafos en revisión de otros autores, del enviado hace más tiempo al más reciente. */
-    List<ResumenSubgrafoDTO> pendientes(UsuarioActual supervisor);
+    List<ResumenSubgrafoDTO> pendientes(UsuarioActual curador);
 
     /**
      * Aprueba y publica el subgrafo con su base de reglas.
      *
      * @throws EdicionInvalidaException si no está en revisión
-     * @throws org.signbb.backend.seguridad.servicios.AccesoDenegadoException si el supervisor es el autor
+     * @throws org.signbb.backend.seguridad.servicios.AccesoDenegadoException si el curador es el autor
      */
-    SubgrafoDTO aprobar(Long id, UsuarioActual supervisor);
+    SubgrafoDTO aprobar(Long id, UsuarioActual curador);
 
     /**
      * Rechaza el subgrafo con un comentario para el autor, que lo puede
      * corregir y volver a enviar.
      *
      * @throws EdicionInvalidaException si falta el comentario o no está en revisión
-     * @throws org.signbb.backend.seguridad.servicios.AccesoDenegadoException si el supervisor es el autor
+     * @throws org.signbb.backend.seguridad.servicios.AccesoDenegadoException si el curador es el autor
      */
-    SubgrafoDTO rechazar(Long id, String comentario, UsuarioActual supervisor);
+    SubgrafoDTO rechazar(Long id, String comentario, UsuarioActual curador);
 }

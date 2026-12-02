@@ -96,14 +96,14 @@ el resto de Actuator no se expone). Hay tres roles:
 | Rol | Cómo se crea | Qué puede hacer |
 |---|---|---|
 | `PADRE` | Se registra solo (`POST /api/auth/registro`) | Hacer recorridos y ver los suyos (`/api/recorridos`) |
-| `MEDICO` | Lo crea un supervisor (`POST /api/usuarios`) | Armar sus subgrafos y reglas y enviarlos a revisión |
-| `MEDICO_SUPERVISOR` | Lo crea otro supervisor; el primero se siembra al arrancar | Lo mismo que un médico, y además publicar directamente sus propios grafos, aprobar o rechazar lo de **otros**, despublicar y administrar cuentas |
+| `MEDICO` | Lo crea un curador (`POST /api/usuarios`) | Armar sus subgrafos y reglas y enviarlos a revisión |
+| `MEDICO_CURADOR` | Lo crea otro curador; el primero se siembra al arrancar | Lo mismo que un médico, y además publicar directamente sus propios grafos, aprobar o rechazar lo de **otros**, despublicar y administrar cuentas |
 
 Para ingresar: `POST /api/auth/login` con `{"correo", "contrasena"}` devuelve
 `{token, expiraEn, usuario}`. El token dura 8 horas.
 
-**Supervisor inicial.** Si no existe ningún supervisor, el back crea uno al
-arrancar. En desarrollo es `supervisor@signbb.local` / `Supervisor123`;
+**Curador inicial.** Si no existe ningún curador, el back crea uno al
+arrancar. En desarrollo es `curador@signbb.local` / `Curador123`;
 **cámbialo** fuera de tu máquina con las variables de abajo.
 
 **Seed de demo.** Con `SIGNBB_SEED_DEMO_ACTIVA=true`, después de la siembra del
@@ -129,9 +129,9 @@ El detalle de usuarios, grafos, bases de reglas y scripts está en
 |---|---|---|
 | `SIGNBB_ENTORNO` | `desarrollo` o `produccion`. En producción la app no arranca si quedan valores de ejemplo (ver abajo) | `desarrollo` |
 | `SIGNBB_JWT_SECRETO` | Clave HS256 de los tokens (32 bytes o más) | un valor fijo de desarrollo |
-| `SIGNBB_SUPERVISOR_NOMBRE` | Nombre del supervisor inicial | `Supervisor SignBB` |
-| `SIGNBB_SUPERVISOR_CORREO` | Correo del supervisor inicial | `supervisor@signbb.local` |
-| `SIGNBB_SUPERVISOR_CONTRASENA` | Contraseña del supervisor inicial | `Supervisor123` |
+| `SIGNBB_CURADOR_NOMBRE` | Nombre del curador inicial | `Curador SignBB` |
+| `SIGNBB_CURADOR_CORREO` | Correo del curador inicial | `curador@signbb.local` |
+| `SIGNBB_CURADOR_CONTRASENA` | Contraseña del curador inicial | `Curador123` |
 | `SIGNBB_CORS_ORIGENES` | Orígenes del front, separados por coma | `http://localhost:4200,http://localhost:4300` |
 | `SIGNBB_MEDIA_ACCESS_KEY` | Usuario de Silo (imágenes) | `silo-admin` |
 | `SIGNBB_MEDIA_SECRET_KEY` | Clave de Silo (imágenes) | `ejemplo123` |
@@ -160,7 +160,7 @@ servicios `db`, `cache` y `silo`; el resto se toma del entorno o de un archivo
 `contenedores/.env` (no versionado).
 
 **Despliegue en producción.** Define `SIGNBB_ENTORNO=produccion`. Con eso, al
-arrancar se revisa que `SIGNBB_JWT_SECRETO`, `SIGNBB_SUPERVISOR_CONTRASENA`,
+arrancar se revisa que `SIGNBB_JWT_SECRETO`, `SIGNBB_CURADOR_CONTRASENA`,
 `SIGNBB_MEDIA_ACCESS_KEY` y `SIGNBB_MEDIA_SECRET_KEY` tengan valores propios, que
 `SIGNBB_DOCS_ACTIVAS=false` y que `SIGNBB_SHOW_SQL` no esté en `true`. Si algo falla, la app no arranca y el mensaje dice
 cuál variable corregir (nunca muestra el valor). Si `SIGNBB_ENTORNO` tiene

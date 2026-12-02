@@ -17,7 +17,7 @@ import org.signbb.backend.seguridad.modelo.Rol;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-/** Tests de {@link InicializadorSeguridad}: siembra el supervisor solo si no hay ninguno. */
+/** Tests de {@link InicializadorSeguridad}: siembra el curador solo si no hay ninguno. */
 class InicializadorSeguridadTest {
 
     private RepositorioUsuario usuarios;
@@ -28,28 +28,28 @@ class InicializadorSeguridadTest {
     void preparar() {
         usuarios = mock(RepositorioUsuario.class);
         codificador = new BCryptPasswordEncoder(4);
-        inicializador = new InicializadorSeguridad(usuarios, codificador, "Supervisor", " Sup@SignBB.local ",
-                "Supervisor123");
+        inicializador = new InicializadorSeguridad(usuarios, codificador, "Curador", " Sup@SignBB.local ",
+                "Curador123");
     }
 
     @Test
-    void sinSupervisorCreaUnoActivoConLaContrasenaCifrada() {
-        when(usuarios.existsByRol(Rol.MEDICO_SUPERVISOR)).thenReturn(false);
+    void sinCuradorCreaUnoActivoConLaContrasenaCifrada() {
+        when(usuarios.existsByRol(Rol.MEDICO_CURADOR)).thenReturn(false);
 
         inicializador.run();
 
         ArgumentCaptor<UsuarioEntity> guardado = ArgumentCaptor.forClass(UsuarioEntity.class);
         verify(usuarios).save(guardado.capture());
         UsuarioEntity u = guardado.getValue();
-        assertEquals(Rol.MEDICO_SUPERVISOR, u.getRol());
+        assertEquals(Rol.MEDICO_CURADOR, u.getRol());
         assertEquals("sup@signbb.local", u.getCorreo());
         assertTrue(u.isActivo());
-        assertTrue(codificador.matches("Supervisor123", u.getHashContrasena()));
+        assertTrue(codificador.matches("Curador123", u.getHashContrasena()));
     }
 
     @Test
-    void siYaHaySupervisorNoHaceNada() {
-        when(usuarios.existsByRol(Rol.MEDICO_SUPERVISOR)).thenReturn(true);
+    void siYaHayCuradorNoHaceNada() {
+        when(usuarios.existsByRol(Rol.MEDICO_CURADOR)).thenReturn(true);
 
         inicializador.run();
         inicializador.run();

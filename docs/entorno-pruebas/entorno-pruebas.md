@@ -5,7 +5,7 @@ punto a punto y las demostraciones con expertos.
 
 El entorno está formado por:
 
-- Un supervisor, creado por `InicializadorSeguridad` si no existe.
+- Un curador, creado por `InicializadorSeguridad` si no existe.
 - Un médico de ejemplo, autor de los cinco subgrafos y de sus bases de reglas.
 - Un padre de ejemplo.
 - El grafo raíz con seis categorías: cinco con subgrafo publicado y Temperatura sin subgrafo.
@@ -19,11 +19,11 @@ El seed está **apagado por defecto**. Se enciende con
 
 | Usuario | Rol | Correo | Contraseña | Institución |
 |---|---|---|---|---|
-| Supervisor | `MEDICO_SUPERVISOR` | `supervisor@signbb.local` | `Supervisor123` | — |
+| Curador | `MEDICO_CURADOR` | `curador@signbb.local` | `Curador123` | — |
 | Médico ejemplo | `MEDICO` | `medico.ejemplo@signbb.local` | `Medico123` | Fundación Canguro |
 | Padre ejemplo | `PADRE` | `padre.ejemplo@signbb.local` | `Padre123` | — |
 
-El supervisor lo crea `InicializadorSeguridad` si no hay ninguno; el seed no lo
+El curador lo crea `InicializadorSeguridad` si no hay ninguno; el seed no lo
 duplica. Las contraseñas son de desarrollo: cámbialas fuera de la máquina local
 y no actives el seed en producción.
 
@@ -285,7 +285,7 @@ en ella.
 
 ## Notas
 
-- El seed no crea el supervisor; lo hace `InicializadorSeguridad`.
+- El seed no crea el curador; lo hace `InicializadorSeguridad`.
 - El seed no crea el grafo raíz; lo hace `DatabaseInit` con
   `backend/src/main/resources/static/grafo_sistema/grafo_raiz.json`.
 - Los JSON del seed runtime están en

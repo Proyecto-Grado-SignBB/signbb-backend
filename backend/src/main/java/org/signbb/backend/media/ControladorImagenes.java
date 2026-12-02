@@ -25,7 +25,7 @@ import org.springframework.web.multipart.MultipartFile;
  * <li>{@code GET /media/{nombre}}: entrega una imagen publicada (la ven médico
  * y cuidadora). 404 si no existe o solo está en un borrador.</li>
  * <li>{@code GET /api/autoria/imagenes/{nombre}}: entrega cualquier imagen al
- * editor; requiere sesión de médico o supervisor.</li>
+ * editor; requiere sesión de médico o curador.</li>
  * </ul>
  */
 @RestController
@@ -59,7 +59,7 @@ public class ControladorImagenes {
                 .body(imagen.datos());
     }
 
-    /** Entrega una imagen al editor; requiere sesión de médico o supervisor. */
+    /** Entrega una imagen al editor; requiere sesión de médico o curador. */
     @GetMapping("/api/autoria/imagenes/{nombre:.+}")
     public ResponseEntity<byte[]> verBorrador(@PathVariable String nombre) {
         AlmacenImagenes.Imagen imagen = servicio.obtener(nombre);

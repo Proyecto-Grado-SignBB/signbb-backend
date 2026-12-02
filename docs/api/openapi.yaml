@@ -3,7 +3,7 @@ info:
   title: SignBB API
   description: "API REST del sistema de apoyo al triaje clínico SignBB: consulta guiada\
     \ del padre o acudiente (recorridos), autoría de subgrafos clínicos y reglas,\
-    \ revisión del supervisor y cuentas. Ingresa en POST /api/auth/login y usa el\
+    \ revisión del curador y cuentas. Ingresa en POST /api/auth/login y usa el\
     \ token en «Authorize»."
   version: 0.0.1
 servers:
@@ -16,11 +16,11 @@ tags:
   description: "Registro de padres, ingreso con correo y contraseña y usuario actual.\
     \ El token devuelto va en Authorization: Bearer."
 - name: Usuarios
-  description: "Cuentas clínicas (solo MEDICO_SUPERVISOR): crear médicos y supervisores,\
+  description: "Cuentas clínicas (solo MEDICO_CURADOR): crear médicos y curadores,\
     \ listarlos y activarlos o desactivarlos."
 - name: Revisión
-  description: "El médico envía su subgrafo a revisión; un supervisor que no sea el\
-    \ autor lo aprueba (y se publica) o lo rechaza con un comentario. El supervisor\
+  description: "El médico envía su subgrafo a revisión; un curador que no sea el\
+    \ autor lo aprueba (y se publica) o lo rechaza con un comentario. El curador\
     \ autor publica directamente sus propios subgrafos sin pasar por revisión."
 - name: Consulta
   description: "Recorrido guiado del cuidador: inicia el triaje, responde cada pregunta\
@@ -28,11 +28,11 @@ tags:
 - name: Reglas
   description: "Panel de reglas del médico: arma las bases de reglas asociadas\
     \ a un grafo; se publican junto con el subgrafo (al aprobarlo o al publicarlo\
-    \ directamente el supervisor). Las operaciones que editan devuelven el borrador completo. Errores:\
+    \ directamente el curador). Las operaciones que editan devuelven el borrador completo. Errores:\
     \ 404 si el recurso no existe; 422 con {mensaje, avisos} si la edición no es vá\
     lida o la base no se puede publicar; 409 si otra persona la cambió."
 - name: Autoría
-  description: "Lienzo del médico para armar y validar subgrafos clínicos. El supervisor\
+  description: "Lienzo del médico para armar y validar subgrafos clínicos. El curador\
     \ autor los publica directamente; los demás médicos, al aprobar su revisión.\
     \ Las operaciones que editan devuelven el borrador completo. Errores: 404 si el\
     \ recurso no existe; 422 con {mensaje, avisos} si la edición no es válida o el\
@@ -44,7 +44,7 @@ paths:
       - Sesión
       summary: Registra un padre o acudiente
       description: "Crea la cuenta con rol PADRE y devuelve la sesión abierta. Las\
-        \ cuentas clínicas las crea un supervisor en /api/usuarios."
+        \ cuentas clínicas las crea un curador en /api/usuarios."
       operationId: registro
       requestBody:
         content:
@@ -118,7 +118,7 @@ paths:
       tags:
       - Usuarios
       summary: Lista las cuentas clínicas
-      description: "Médicos y supervisores, por nombre."
+      description: "Médicos y curadores, por nombre."
       operationId: listar_usuarios
       responses:
         "200":
@@ -130,7 +130,7 @@ paths:
                 items:
                   $ref: "#/components/schemas/UsuarioDTO"
         "403":
-          description: Quien llama no es supervisor
+          description: Quien llama no es curador
           content:
             application/json:
               schema:
@@ -139,7 +139,7 @@ paths:
       tags:
       - Usuarios
       summary: Crea una cuenta clínica
-      description: El rol debe ser MEDICO o MEDICO_SUPERVISOR.
+      description: El rol debe ser MEDICO o MEDICO_CURADOR.
       operationId: crear_usuario
       requestBody:
         content:
@@ -155,7 +155,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/UsuarioDTO"
         "403":
-          description: Quien llama no es supervisor
+          description: Quien llama no es curador
           content:
             application/json:
               schema:
@@ -172,7 +172,7 @@ paths:
       - Usuarios
       summary: Activa o desactiva una cuenta
       description: "Una cuenta inactiva no puede ingresar y sus tokens dejan de servir.\
-        \ Un supervisor no puede desactivarse a sí mismo."
+        \ Un curador no puede desactivarse a sí mismo."
       operationId: cambiar_activo
       parameters:
       - name: id
@@ -195,7 +195,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/UsuarioDTO"
         "403":
-          description: Quien llama no es supervisor
+          description: Quien llama no es curador
           content:
             application/json:
               schema:
@@ -275,7 +275,7 @@ paths:
       tags:
       - Revisión
       summary: Aprueba y publica el subgrafo
-      description: "Solo un supervisor que no sea el autor. Publica el subgrafo y su base de reglas en una sola acción."
+      description: "Solo un curador que no sea el autor. Publica el subgrafo y su base de reglas en una sola acción."
       operationId: aprobar
       parameters:
       - name: id
@@ -292,7 +292,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/SubgrafoDTO"
         "403":
-          description: Es el autor o no es supervisor
+          description: Es el autor o no es curador
         "404":
           description: El subgrafo no existe
         "422":
@@ -306,7 +306,7 @@ paths:
       tags:
       - Autoría
       summary: Publica directamente el subgrafo
-      description: "Solo el supervisor autor. Publica el subgrafo y su base de reglas en una sola acción, sin enviarlo a revisión. Se permite desde BORRADOR o CAMBIOS_SIN_PUBLICAR, y también si ya está publicado pero sus reglas tienen cambios sin publicar."
+      description: "Solo el curador autor. Publica el subgrafo y su base de reglas en una sola acción, sin enviarlo a revisión. Se permite desde BORRADOR o CAMBIOS_SIN_PUBLICAR, y también si ya está publicado pero sus reglas tienen cambios sin publicar."
       operationId: publicar
       parameters:
       - name: id
@@ -323,7 +323,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/SubgrafoDTO"
         "403":
-          description: No es supervisor o no es el autor
+          description: No es curador o no es el autor
         "404":
           description: El subgrafo no existe
         "422":
@@ -337,7 +337,7 @@ paths:
       tags:
       - Revisión
       summary: Rechaza el subgrafo
-      description: "Solo un supervisor que no sea el autor. El comentario es obligatorio."
+      description: "Solo un curador que no sea el autor. El comentario es obligatorio."
       operationId: rechazar
       parameters:
       - name: id
@@ -360,7 +360,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/SubgrafoDTO"
         "403":
-          description: Es el autor o no es supervisor
+          description: Es el autor o no es curador
         "404":
           description: El subgrafo no existe
         "422":
@@ -374,7 +374,7 @@ paths:
       tags:
       - Revisión
       summary: Lista las revisiones pendientes
-      description: Solo supervisor. No incluye los suyos.
+      description: Solo curador. No incluye los suyos.
       operationId: pendientes
       responses:
         "200":
@@ -386,7 +386,7 @@ paths:
                 items:
                   $ref: "#/components/schemas/ResumenSubgrafoDTO"
         "403":
-          description: Quien llama no es supervisor
+          description: Quien llama no es curador
           content:
             application/json:
               schema:
@@ -937,7 +937,7 @@ paths:
       tags:
       - Autoría
       summary: Despublica el subgrafo
-      description: "Solo supervisor. Las cuidadoras que empiecen un recorrido nuevo\
+      description: "Solo curador. Las cuidadoras que empiecen un recorrido nuevo\
         \ ya no lo ven. Las que ya estaban en medio de un recorrido lo terminan. Se\
         \ retira también su base de reglas; el borrador del lienzo y el de reglas vuelven\
         \ a BORRADOR con su documento intacto."
@@ -957,7 +957,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/SubgrafoDTO"
         "403":
-          description: Quien llama no es supervisor
+          description: Quien llama no es curador
           content:
             application/json:
               schema:
@@ -1241,7 +1241,7 @@ components:
           enum:
           - PADRE
           - MEDICO
-          - MEDICO_SUPERVISOR
+          - MEDICO_CURADOR
         institucion:
           type: string
           description: "Institución del médico, o nula"
@@ -1263,7 +1263,7 @@ components:
           $ref: "#/components/schemas/UsuarioDTO"
     NuevoUsuarioRequest:
       type: object
-      description: Cuenta clínica nueva (solo MEDICO o MEDICO_SUPERVISOR)
+      description: Cuenta clínica nueva (solo MEDICO o MEDICO_CURADOR)
       properties:
         nombre:
           type: string
@@ -1277,7 +1277,7 @@ components:
           enum:
           - PADRE
           - MEDICO
-          - MEDICO_SUPERVISOR
+          - MEDICO_CURADOR
         institucion:
           type: string
     ActivoRequest:
@@ -1496,7 +1496,7 @@ components:
           description: "Id de la cuenta del autor, o nulo"
         comentarioRevision:
           type: string
-          description: "Comentario del supervisor si rechazó la última revisión, o nulo"
+          description: "Comentario del curador si rechazó la última revisión, o nulo"
         revisadoEn:
           type: string
           format: date-time
@@ -1877,7 +1877,7 @@ components:
           description: "Id de la cuenta del autor, o nulo"
         comentarioRevision:
           type: string
-          description: "Comentario del supervisor si rechazó la última revisión, o nulo"
+          description: "Comentario del curador si rechazó la última revisión, o nulo"
         enviadoRevisionEn:
           type: string
           format: date-time
